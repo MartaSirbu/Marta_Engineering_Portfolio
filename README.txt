@@ -1,0 +1,4 @@
+START HERE: Extract the entire ZIP, then double-click index.html. No installation required for preview. Internet is needed for Google Fonts and the EMG external media.
+For editing: open the folder in VS Code and use Live Server. Edit data/projects.json for project content when using Live Server or GitHub Pages. For direct file previews, js/content.js is a fallback copy; update it too if you want offline previews to reflect changes. CSS controls styling. Other pages are editable HTML.
+Publish: create a public GitHub repository, copy the contents of this folder into its root, commit and push, then enable Settings > Pages > Deploy from a branch > main / root.
+Placeholder illustrations and draft project descriptions are included. Contact details, resume, actual project photos, test results and simulator link are not supplied. External EMG media availability has not been verified.

@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>G02 PV &amp; Battery Design Tool</title>
+<style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px system-ui,
+    sans-serif;
+  color: #243b35;
+  background: #f4f7f5;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #153c34;
+  color: white;
+  padding: 18px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header strong {
+  font-size: 22px;
+}
+small {
+  color: #70857a;
+}
+header small {
+  color: #c4d9d0;
+}
+button,
+.filebtn {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 15px;
+  font: inherit;
+  background: #e5eee9;
+  color: #234b3b;
+}
+button:disabled {
+  opacity: 0.65;
+}
+header button {
+  background: #49a17e;
+  color: white;
+}
+.toolbar {
+  padding: 12px 24px;
+  background: white;
+  border-bottom: 1px solid #dbe5df;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 80vh;
+}
+nav {
+  background: #e8f0eb;
+  padding: 20px 12px;
+}
+nav label,
+.tabs label {
+  display: block;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+nav label:hover,
+.tabs label:hover {
+  background: #d5e7dc;
+}
+main {
+  padding: 24px;
+  min-width: 0;
+}
+.panel {
+  background: white;
+  border: 1px solid #dbe5df;
+  border-radius: 10px;
+  padding: 22px;
+  margin: 16px 0;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c6d7cd;
+  border-radius: 5px;
+  font: inherit;
+  background: white;
+  color: inherit;
+}
+.field small {
+  display: block;
+  margin-top: 5px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid #c6d7cd;
+}
+.tabs label {
+  font-size: 13px;
+}
+.page {
+  display: none;
+}
+body > input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+h1 {
+  font-size: 25px;
+  margin: 0;
+}
+h2 {
+  font-size: 18px;
+}
+p {
+  color: #60776a;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+td,
+th {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #e0e9e3;
+}
+th {
+  background: #edf4ef;
+}
+.chart {
+  height: 170px;
+  border: 1px dashed #a9c1b3;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: #60776a;
+  margin: 12px 0;
+  background: #f9fbfa;
+}
+footer {
+  padding: 12px 24px;
+  background: #dcebe2;
+  color: #365e49;
+}
+.notice {
+  background: #fff5df;
+  padding: 12px;
+  border-radius: 6px;
+  color: #795b24;
+}
+.scroll {
+  overflow: auto;
+}
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 145px minmax(0, 1fr);
+  }
+  main {
+    padding: 12px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  header strong {
+    font-size: 16px;
+  }
+}
+#p0:checked ~ .layout main #page0 {
+  display: block;
+}
+#p0:checked ~ .layout label[for="p0"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p1:checked ~ .layout main #page1 {
+  display: block;
+}
+#p1:checked ~ .layout label[for="p1"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p2:checked ~ .layout main #page2 {
+  display: block;
+}
+#p2:checked ~ .layout label[for="p2"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p3:checked ~ .layout main #page3 {
+  display: block;
+}
+#p3:checked ~ .layout label[for="p3"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p4:checked ~ .layout main #page4 {
+  display: block;
+}
+#p4:checked ~ .layout label[for="p4"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p5:checked ~ .layout main #page5 {
+  display: block;
+}
+#p5:checked ~ .layout label[for="p5"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p6:checked ~ .layout main #page6 {
+  display: block;
+}
+#p6:checked ~ .layout label[for="p6"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p7:checked ~ .layout main #page7 {
+  display: block;
+}
+#p7:checked ~ .layout label[for="p7"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p8:checked ~ .layout main #page8 {
+  display: block;
+}
+#p8:checked ~ .layout label[for="p8"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p9:checked ~ .layout main #page9 {
+  display: block;
+}
+#p9:checked ~ .layout label[for="p9"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p10:checked ~ .layout main #page10 {
+  display: block;
+}
+#p10:checked ~ .layout label[for="p10"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p11:checked ~ .layout main #page11 {
+  display: block;
+}
+#p11:checked ~ .layout label[for="p11"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p12:checked ~ .layout main #page12 {
+  display: block;
+}
+#p12:checked ~ .layout label[for="p12"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p13:checked ~ .layout main #page13 {
+  display: block;
+}
+#p13:checked ~ .layout label[for="p13"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p14:checked ~ .layout main #page14 {
+  display: block;
+}
+#p14:checked ~ .layout label[for="p14"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p15:checked ~ .layout main #page15 {
+  display: block;
+}
+#p15:checked ~ .layout label[for="p15"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+#p16:checked ~ .layout main #page16 {
+  display: block;
+}
+#p16:checked ~ .layout label[for="p16"] {
+  background: #cce3d5;
+  font-weight: bold;
+  color: #145d42;
+}
+[hidden]{display:none!important}.chart:not([hidden]){height:auto;min-height:180px;display:block;background:white;padding:10px}.chart svg{width:100%;height:auto}.chart .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}#messages{white-space:pre-wrap}button:disabled{opacity:.5;cursor:not-allowed}
+
+.toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.uploadbox{display:grid;gap:6px;padding:12px;border:1px solid #dbe5df;border-radius:8px;min-width:0}.uploadbox label{font-weight:650}.uploadbox input{max-width:100%}.uploadbox small{overflow-wrap:anywhere}.uploadactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<input checked="" id="p0" name="page" type="radio"/><input id="p1" name="page" type="radio"/><input id="p2" name="page" type="radio"/><input id="p3" name="page" type="radio"/><input id="p4" name="page" type="radio"/><input id="p5" name="page" type="radio"/><input id="p6" name="page" type="radio"/><input id="p7" name="page" type="radio"/><input id="p8" name="page" type="radio"/><input id="p9" name="page" type="radio"/><input id="p10" name="page" type="radio"/><input id="p11" name="page" type="radio"/><input id="p12" name="page" type="radio"/><input id="p13" name="page" type="radio"/><input id="p14" name="page" type="radio"/><input id="p15" name="page" type="radio"/><input id="p16" name="page" type="radio"/>
+<header>
+<div>
+<strong>☀ PV &amp; Battery Design Tool</strong><br/><small>EECS 4623 · G02 · Ottawa</small>
+</div>
+<button id="simulate">▶ Simulate</button>
+</header>
+<div class="toolbar"><div class="uploadbox"><label for="projectFile">1. Project configuration</label><input accept=".json" id="projectFile" type="file"/><small id="status-projectFile">Not loaded</small></div><div class="uploadbox"><label for="weather">2. Weather data</label><input accept=".csv" id="weather" type="file"/><small id="status-weather">Not loaded</small></div><div class="uploadbox"><label for="market">3. Grid / market data (Cases 2–3)</label><input accept=".csv" id="market" type="file"/><small id="status-market">Not loaded</small></div><div class="uploadactions"><button id="save">Save project</button><button id="export">Export hourly CSV</button></div></div>
+<div class="layout">
+<nav>
+<small>PROJECT INPUTS</small><label for="p0">Location and resource</label><label for="p1">Module</label><label for="p2">Inverter</label><label for="p3">System design</label><label for="p4">Losses</label><label for="p5">Grid and market</label><label for="p6">Battery</label><label for="p7">Financial</label>
+<hr/>
+<small>RESULTS</small><label for="p8">Open results</label>
+</nav>
+<main>
+<div class="notice">Load a project and weather file, or enter inputs manually.</div>
+<div aria-label="Results pages" class="tabs">
+<label for="p8">Summary</label><label for="p9">Monthly</label><label for="p10">PV loss diagram</label><label for="p11">Dispatch (week)</label><label for="p12">PV vs PV + battery</label><label for="p13">Cash flow</label><label for="p14">Single-axis tracking</label><label for="p15">Optimized dispatch</label><label for="p16">Methodology</label>
+</div>
+<section class="page" id="page0">
+<h1>Location and resource</h1>
+<div class="panel">
+<div class="fields">
+<div class="field">
+<label for="site.name">Site name</label><input id="site.name" name="site.name" title="Site name. Select or enter the project value." type="text" value=""/><small>Site name. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="site.lat">Latitude (°N)</label><input id="site.lat" max="70" min="0" name="site.lat" step="any" title="Latitude. Allowed range: 0 to 70 °N." type="number" value=""/><small>Latitude. Allowed range: 0 to 70 °N.</small>
+</div>
+<div class="field">
+<label for="site.lon_west">Longitude (°W)</label><input id="site.lon_west" max="180" min="0" name="site.lon_west" step="any" title="Longitude. Allowed range: 0 to 180 °W." type="number" value=""/><small>Longitude. Allowed range: 0 to 180 °W.</small>
+</div>
+<div class="field">
+<label for="site.std_meridian_west">Standard meridian (°W)</label><input id="site.std_meridian_west" max="180" min="0" name="site.std_meridian_west" step="15" title="Standard meridian. Allowed range: 0 to 180 °W." type="number" value=""/><small>Standard meridian. Allowed range: 0 to 180 °W.</small>
+</div>
+<div class="field">
+<label for="site.albedo">Ground reflectance (–)</label><input id="site.albedo" max="0.9" min="0.05" name="site.albedo" step="any" title="Ground reflectance. Allowed range: 0.05 to 0.9 –." type="number" value=""/><small>Ground reflectance. Allowed range: 0.05 to 0.9 –.</small>
+</div>
+
+</div>
+</div>
+</section>
+<section class="page" id="page1">
+<h1>Module</h1>
+<div class="panel">
+<div class="fields">
+<div class="field">
+<label for="module.name">Module name</label><input id="module.name" name="module.name" title="Module name. Select or enter the project value." type="text" value=""/><small>Module name. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="module.p_stc_w">Rated power (W)</label><input id="module.p_stc_w" name="module.p_stc_w" step="any" title="Rated power. Select or enter the project value." type="number" value=""/><small>Rated power. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="module.voc_v">Open-circuit voltage (V)</label><input id="module.voc_v" name="module.voc_v" step="any" title="Open-circuit voltage. Select or enter the project value." type="number" value=""/><small>Open-circuit voltage. Select or enter the project
+                  value.</small>
+</div>
+<div class="field">
+<label for="module.vmp_v">Maximum power voltage (V)</label><input id="module.vmp_v" name="module.vmp_v" step="any" title="Maximum power voltage. Select or enter the project value." type="number" value=""/><small>Maximum power voltage. Select or enter the project
+                  value.</small>
+</div>
+<div class="field">
+<label for="module.gamma_p_pct">Power temperature coefficient (%/°C)</label><input id="module.gamma_p_pct" name="module.gamma_p_pct" step="any" title="Power temperature coefficient. Select or enter the project value." type="number" value=""/><small>Power temperature coefficient. Select or enter the project
+                  value.</small>
+</div>
+<div class="field">
+<label for="module.beta_voc_pct">Voc temperature coefficient (%/°C)</label><input id="module.beta_voc_pct" name="module.beta_voc_pct" step="any" title="Voc temperature coefficient. Select or enter the project value." type="number" value=""/><small>Voc temperature coefficient. Select or enter the project
+                  value.</small>
+</div>
+<div class="field">
+<label for="module.gamma_vmp_pct">Vmp temperature coefficient (%/°C)</label><input id="module.gamma_vmp_pct" name="module.gamma_vmp_pct" step="any" title="Vmp temperature coefficient. Select or enter the project value." type="number" value=""/><small>Vmp temperature coefficient. Select or enter the project
+                  value.</small>
+</div>
+<div class="field">
+<label for="module.noct_c">NOCT (°C)</label><input id="module.noct_c" name="module.noct_c" step="any" title="NOCT. Select or enter the project value." type="number" value=""/><small>NOCT. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="module.length_m">Length (m)</label><input id="module.length_m" name="module.length_m" step="any" title="Length. Select or enter the project value." type="number" value=""/><small>Length. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="module.width_m">Width (m)</label><input id="module.width_m" name="module.width_m" step="any" title="Width. Select or enter the project value." type="number" value=""/><small>Width. Select or enter the project value.</small>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="page2">
+<h1>Inverter</h1>
+<div class="panel">
+<div class="fields">
+<div class="field">
+<label for="inverter.name">Inverter name</label><input id="inverter.name" name="inverter.name" title="Inverter name. Select or enter the project value." type="text" value=""/><small>Inverter name. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="inverter.p_ac_kw">AC rating (kW)</label><input id="inverter.p_ac_kw" name="inverter.p_ac_kw" step="any" title="AC rating. Select or enter the project value." type="number" value=""/><small>AC rating. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="inverter.count">Number of inverters (–)</label><input id="inverter.count" name="inverter.count" step="any" title="Number of inverters. Select or enter the project value." type="number" value=""/><small>Number of inverters. Select or enter the project
+                  value.</small>
+</div>
+<div class="field">
+<label for="inverter.eff_pct">Efficiency (%)</label><input id="inverter.eff_pct" name="inverter.eff_pct" step="any" title="Efficiency. Select or enter the project value." type="number" value=""/><small>Efficiency. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="inverter.vdc_max_v">Maximum DC voltage (V)</label><input id="inverter.vdc_max_v" name="inverter.vdc_max_v" step="any" title="Maximum DC voltage. Select or enter the project value." type="number" value=""/><small>Maximum DC voltage. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="inverter.mppt_min_v">Minimum MPPT voltage (V)</label><input id="inverter.mppt_min_v" name="inverter.mppt_min_v" step="any" title="Minimum MPPT voltage. Select or enter the project value." type="number" value=""/><small>Minimum MPPT voltage. Select or enter the project
+                  value.</small>
+</div>
+<div class="field">
+<label for="inverter.mppt_max_v">Maximum MPPT voltage (V)</label><input id="inverter.mppt_max_v" name="inverter.mppt_max_v" step="any" title="Maximum MPPT voltage. Select or enter the project value." type="number" value=""/><small>Maximum MPPT voltage. Select or enter the project
+                  value.</small>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="page3">
+<h1>System design</h1>
+<div class="panel">
+<div class="fields">
+<div class="field">
+<label for="array.modules_per_string">Modules per string (–)</label><input id="array.modules_per_string" max="60" min="1" name="array.modules_per_string" step="1" title="Modules per string. Allowed range: 1 to 60 –." type="number" value=""/><small>Modules per string. Allowed range: 1 to 60 –.</small>
+</div>
+<div class="field">
+<label for="array.strings">Number of strings (–)</label><input id="array.strings" max="50000" min="1" name="array.strings" step="1" title="Number of strings. Allowed range: 1 to 50000 –." type="number" value=""/><small>Number of strings. Allowed range: 1 to 50000 –.</small>
+</div>
+<div class="field">
+<label for="array.mounting">Mounting</label><select id="array.mounting" name="array.mounting" title="Mounting. Select or enter the project value."><option value=""></option>
+<option>fixed</option>
+<option>single-axis</option></select><small>Mounting. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="array.tilt_deg">Tilt (°)</label><input id="array.tilt_deg" max="60" min="0" name="array.tilt_deg" step="any" title="Tilt. Allowed range: 0 to 60 °." type="number" value=""/><small>Tilt. Allowed range: 0 to 60 °.</small>
+</div>
+<div class="field">
+<label for="array.azimuth_deg">Azimuth (positive east of south) (°)</label><input id="array.azimuth_deg" max="90" min="-90" name="array.azimuth_deg" step="any" title="Azimuth (positive east of south). Allowed range: -90 to 90 °." type="number" value=""/><small>Azimuth (positive east of south). Allowed range: -90 to 90
+                  °.</small>
+</div>
+<div class="field">
+<label for="array.shade_free_start">Shade-free start (21 Dec, solar time)</label><input id="array.shade_free_start" max="16:00" min="08:00" name="array.shade_free_start" title="Shade-free start (21 Dec, solar time). Allowed range: 08:00 to 16:00 time." type="time" value=""/><small>Shade-free start (21 Dec, solar time). Allowed range: 08:00
+                  to 16:00 time.</small>
+</div>
+<div class="field">
+<label for="array.shade_free_end">Shade-free end (21 Dec, solar time)</label><input id="array.shade_free_end" max="16:00" min="08:00" name="array.shade_free_end" title="Shade-free end (21 Dec, solar time). Allowed range: 08:00 to 16:00 time." type="time" value=""/><small>Shade-free end (21 Dec, solar time). Allowed range: 08:00 to
+                  16:00 time.</small>
+</div>
+<div class="field">
+<label for="array.t_min_c">Minimum design temperature (°C)</label><input id="array.t_min_c" max="10" min="-40" name="array.t_min_c" step="any" title="Minimum design temperature. Allowed range: -40 to 10 °C." type="number" value=""/><small>Minimum design temperature. Allowed range: -40 to 10
+                  °C.</small>
+</div>
+<div class="field">
+<label for="array.t_cell_max_c">Maximum cell temperature (°C)</label><input id="array.t_cell_max_c" max="90" min="50" name="array.t_cell_max_c" step="any" title="Maximum cell temperature. Allowed range: 50 to 90 °C." type="number" value=""/><small>Maximum cell temperature. Allowed range: 50 to 90 °C.</small>
+</div>
+<div class="field">
+<label for="array.land_allowance_pct">Land allowance (%)</label><input id="array.land_allowance_pct" max="50" min="0" name="array.land_allowance_pct" step="any" title="Land allowance. Allowed range: 0 to 50 %." type="number" value=""/><small>Land allowance. Allowed range: 0 to 50 %.</small>
+</div>
+<div class="field">
+<label for="array.tracker_rmax_deg">Tracking rotation limit (°)</label><input id="array.tracker_rmax_deg" max="90" min="0" name="array.tracker_rmax_deg" step="any" title="Tracking rotation limit. Allowed range: 0 to 90 °." type="number" value=""/><small>Tracking rotation limit. Allowed range: 0 to 90 °.</small>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="page4">
+<h1>Losses</h1>
+<div class="panel">
+<div class="fields">
+<div class="field">
+<label for="losses.soiling_pct">Soiling (%)</label><input id="losses.soiling_pct" max="20" min="0" name="losses.soiling_pct" step="any" title="Soiling. Allowed range: 0 to 20 %." type="number" value=""/><small>Soiling. Allowed range: 0 to 20 %.</small>
+</div>
+<div class="field">
+<label for="losses.mismatch_pct">Mismatch (%)</label><input id="losses.mismatch_pct" max="10" min="0" name="losses.mismatch_pct" step="any" title="Mismatch. Allowed range: 0 to 10 %." type="number" value=""/><small>Mismatch. Allowed range: 0 to 10 %.</small>
+</div>
+<div class="field">
+<label for="losses.dc_wiring_pct">DC wiring (%)</label><input id="losses.dc_wiring_pct" max="10" min="0" name="losses.dc_wiring_pct" step="any" title="DC wiring. Allowed range: 0 to 10 %." type="number" value=""/><small>DC wiring. Allowed range: 0 to 10 %.</small>
+</div>
+<div class="field">
+<label for="losses.nameplate_pct">Nameplate (%)</label><input id="losses.nameplate_pct" max="5" min="0" name="losses.nameplate_pct" step="any" title="Nameplate. Allowed range: 0 to 5 %." type="number" value=""/><small>Nameplate. Allowed range: 0 to 5 %.</small>
+</div>
+<div class="field">
+<label for="losses.ac_wiring_pct">AC wiring (%)</label><input id="losses.ac_wiring_pct" max="10" min="0" name="losses.ac_wiring_pct" step="any" title="AC wiring. Allowed range: 0 to 10 %." type="number" value=""/><small>AC wiring. Allowed range: 0 to 10 %.</small>
+</div>
+<div class="field">
+<label for="losses.transformer_pct">Transformer (%)</label><input id="losses.transformer_pct" max="5" min="0" name="losses.transformer_pct" step="any" title="Transformer. Allowed range: 0 to 5 %." type="number" value=""/><small>Transformer. Allowed range: 0 to 5 %.</small>
+</div>
+<div class="field">
+<label for="losses.availability_pct">Availability (%)</label><input id="losses.availability_pct" max="100" min="80" name="losses.availability_pct" step="any" title="Availability. Allowed range: 80 to 100 %." type="number" value=""/><small>Availability. Allowed range: 80 to 100 %.</small>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="page5">
+<h1>Grid and market</h1>
+<div class="panel">
+<div class="fields">
+<div class="field">
+<label for="grid.poi_limit_kw">Fixed export limit (kW)</label><input id="grid.poi_limit_kw" max="100000" min="0" name="grid.poi_limit_kw" step="any" title="Fixed export limit. Allowed range: 0 to 100000 kW." type="number" value=""/><small>Fixed export limit. Allowed range: 0 to 100000 kW.</small>
+</div>
+<div class="field">
+<label for="grid.revenue_mode">Revenue basis</label><select id="grid.revenue_mode" name="grid.revenue_mode" title="Revenue basis. Select or enter the project value."><option value=""></option>
+<option>market</option>
+<option>flat</option></select><small>Revenue basis. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="grid.flat_price_cad_per_mwh">Flat contract price (CAD/MWh)</label><input id="grid.flat_price_cad_per_mwh" max="500" min="0" name="grid.flat_price_cad_per_mwh" step="any" title="Flat contract price. Allowed range: 0 to 500 CAD/MWh." type="number" value=""/><small>Flat contract price. Allowed range: 0 to 500 CAD/MWh.</small>
+</div>
+<div class="field">
+<label for="grid.curtail_negative">Curtail at negative prices</label><select id="grid.curtail_negative" name="grid.curtail_negative" title="Curtail at negative prices. Select or enter the project value."><option value=""></option>
+<option>yes</option>
+<option>no</option></select><small>Curtail at negative prices. Select or enter the project
+                  value.</small>
+</div>
+
+</div>
+</div>
+</section>
+<section class="page" id="page6">
+<h1>Battery</h1>
+<div class="panel">
+<div class="fields">
+<div class="field">
+<label for="battery.enabled">Include battery</label><select id="battery.enabled" name="battery.enabled" title="Include battery. Select or enter the project value."><option value=""></option>
+<option>yes</option>
+<option>no</option></select><small>Include battery. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="battery.coupling">Coupling</label><select id="battery.coupling" name="battery.coupling" title="Coupling. Select or enter the project value."><option value=""></option>
+<option>ac</option></select><small>Coupling. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="battery.power_kw">Power rating (kW)</label><input id="battery.power_kw" max="100000" min="10" name="battery.power_kw" step="any" title="Power rating. Allowed range: 10 to 100000 kW." type="number" value=""/><small>Power rating. Allowed range: 10 to 100000 kW.</small>
+</div>
+<div class="field">
+<label for="battery.energy_kwh">Energy capacity (kWh)</label><input id="battery.energy_kwh" max="400000" min="10" name="battery.energy_kwh" step="any" title="Energy capacity. Allowed range: 10 to 400000 kWh." type="number" value=""/><small>Energy capacity. Allowed range: 10 to 400000 kWh.</small>
+</div>
+<div class="field">
+<label for="battery.rte_pct">Round-trip efficiency (%)</label><input id="battery.rte_pct" max="98" min="70" name="battery.rte_pct" step="any" title="Round-trip efficiency. Allowed range: 70 to 98 %." type="number" value=""/><small>Round-trip efficiency. Allowed range: 70 to 98 %.</small>
+</div>
+<div class="field">
+<label for="battery.soc_min_pct">Minimum SoC (%)</label><input id="battery.soc_min_pct" max="50" min="0" name="battery.soc_min_pct" step="any" title="Minimum SoC. Allowed range: 0 to 50 %." type="number" value=""/><small>Minimum SoC. Allowed range: 0 to 50 %.</small>
+</div>
+<div class="field">
+<label for="battery.soc_max_pct">Maximum SoC (%)</label><input id="battery.soc_max_pct" max="100" min="50" name="battery.soc_max_pct" step="any" title="Maximum SoC. Allowed range: 50 to 100 %." type="number" value=""/><small>Maximum SoC. Allowed range: 50 to 100 %.</small>
+</div>
+<div class="field">
+<label for="battery.soc_init_pct">Initial SoC (%)</label><input id="battery.soc_init_pct" max="100" min="0" name="battery.soc_init_pct" step="any" title="Initial SoC. Allowed range: 0 to 100 %." type="number" value=""/><small>Initial SoC. Allowed range: 0 to 100 %.</small>
+</div>
+<div class="field">
+<label for="battery.grid_charging">Allow grid charging</label><select id="battery.grid_charging" name="battery.grid_charging" title="Allow grid charging. Select or enter the project value."><option value=""></option>
+<option>yes</option>
+<option>no</option></select><small>Allow grid charging. Select or enter the project
+                  value.</small>
+</div>
+<div class="field">
+<label for="battery.strategy">Services</label><select id="battery.strategy" name="battery.strategy" title="Services. Select or enter the project value."><option value=""></option>
+<option>combined</option>
+<option>surplus</option></select><small>Services. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="battery.dispatch">Dispatch method</label><select id="battery.dispatch" name="battery.dispatch" title="Dispatch method. Select or enter the project value."><option value=""></option>
+<option>rule</option>
+<option>optimized</option></select><small>Dispatch method. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="battery.arb_hours">Arbitrage hours per day (0 = automatic) (h)</label><input id="battery.arb_hours" max="12" min="0" name="battery.arb_hours" step="any" title="Arbitrage hours per day (0 = automatic). Allowed range: 0 to 12 h." type="number" value=""/><small>Arbitrage hours per day (0 = automatic). Allowed range: 0 to
+                  12 h.</small>
+</div>
+<div class="field">
+<label for="battery.wear_cad_per_mwh">Wear cost (CAD/MWh)</label><input id="battery.wear_cad_per_mwh" max="100" min="0" name="battery.wear_cad_per_mwh" step="any" title="Wear cost. Allowed range: 0 to 100 CAD/MWh." type="number" value=""/><small>Wear cost. Allowed range: 0 to 100 CAD/MWh.</small>
+</div>
+<div class="field">
+<label for="battery.capacity_enabled">Offer evening capacity</label><select id="battery.capacity_enabled" name="battery.capacity_enabled" title="Offer evening capacity. Select or enter the project value."><option value=""></option>
+<option>yes</option>
+<option>no</option></select><small>Offer evening capacity. Select or enter the project
+                  value.</small>
+</div>
+<div class="field">
+<label for="battery.capacity_start_h">Capacity start hour (h)</label><input id="battery.capacity_start_h" max="24" min="0" name="battery.capacity_start_h" step="any" title="Capacity start hour. Allowed range: 0 to 24 h." type="number" value=""/><small>Capacity start hour. Allowed range: 0 to 24 h.</small>
+</div>
+<div class="field">
+<label for="battery.capacity_end_h">Capacity end hour (h)</label><input id="battery.capacity_end_h" max="24" min="0" name="battery.capacity_end_h" step="any" title="Capacity end hour. Allowed range: 0 to 24 h." type="number" value=""/><small>Capacity end hour. Allowed range: 0 to 24 h.</small>
+</div>
+<div class="field">
+<label for="battery.capacity_months">Capacity months</label><input id="battery.capacity_months" name="battery.capacity_months" title="Capacity months. Select or enter the project value." type="text" value=""/><small>Capacity months. Select or enter the project value.</small>
+</div>
+<div class="field">
+<label for="battery.capacity_cad_per_kw_yr">Capacity payment (CAD/kW-yr)</label><input id="battery.capacity_cad_per_kw_yr" max="500" min="0" name="battery.capacity_cad_per_kw_yr" step="any" title="Capacity payment. Allowed range: 0 to 500 CAD/kW-yr." type="number" value=""/><small>Capacity payment. Allowed range: 0 to 500 CAD/kW-yr.</small>
+</div>
+<div class="field">
+<label for="battery.cost_cad_per_kwh">Energy capital cost (CAD/kWh)</label><input id="battery.cost_cad_per_kwh" max="2000" min="50" name="battery.cost_cad_per_kwh" step="any" title="Energy capital cost. Allowed range: 50 to 2000 CAD/kWh." type="number" value=""/><small>Energy capital cost. Allowed range: 50 to 2000
+                  CAD/kWh.</small>
+</div>
+<div class="field">
+<label for="battery.cost_cad_per_kw">Power capital cost (CAD/kW)</label><input id="battery.cost_cad_per_kw" max="2000" min="0" name="battery.cost_cad_per_kw" step="any" title="Power capital cost. Allowed range: 0 to 2000 CAD/kW." type="number" value=""/><small>Power capital cost. Allowed range: 0 to 2000 CAD/kW.</small>
+</div>
+<div class="field">
+<label for="battery.om_cad_per_kw_yr">Fixed O&amp;M (CAD/kW-yr)</label><input id="battery.om_cad_per_kw_yr" max="100" min="0" name="battery.om_cad_per_kw_yr" step="any" title="Fixed O&amp;M. Allowed range: 0 to 100 CAD/kW-yr." type="number" value=""/><small>Fixed O&amp;M. Allowed range: 0 to 100 CAD/kW-yr.</small>
+</div>
+<div class="field">
+<label for="battery.fade_pct">Capacity fade (%/year)</label><input id="battery.fade_pct" max="5" min="0" name="battery.fade_pct" step="any" title="Capacity fade. Allowed range: 0 to 5 %/year." type="number" value=""/><small>Capacity fade. Allowed range: 0 to 5 %/year.</small>
+</div>
+<div class="field">
+<label for="battery.replace_year">Replacement year (0 = none) (year)</label><input id="battery.replace_year" max="40" min="0" name="battery.replace_year" step="any" title="Replacement year (0 = none). Allowed range: 0 to 40 year." type="number" value=""/><small>Replacement year (0 = none). Allowed range: 0 to 40
+                  year.</small>
+</div>
+<div class="field">
+<label for="battery.replace_cad_per_kwh">Replacement cost (CAD/kWh)</label><input id="battery.replace_cad_per_kwh" max="1000" min="0" name="battery.replace_cad_per_kwh" step="any" title="Replacement cost. Allowed range: 0 to 1000 CAD/kWh." type="number" value=""/><small>Replacement cost. Allowed range: 0 to 1000 CAD/kWh.</small>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="page7">
+<h1>Financial</h1>
+<div class="panel">
+<div class="fields">
+<div class="field">
+<label for="financial.capex_cad_per_wdc">PV DC-side cost (CAD/W_dc)</label><input id="financial.capex_cad_per_wdc" max="5" min="0.3" name="financial.capex_cad_per_wdc" step="any" title="PV DC-side cost. Allowed range: 0.3 to 5 CAD/W_dc." type="number" value=""/><small>PV DC-side cost. Allowed range: 0.3 to 5 CAD/W_dc.</small>
+</div>
+<div class="field">
+<label for="financial.capex_cad_per_wac">AC-side cost (CAD/W_ac)</label><input id="financial.capex_cad_per_wac" max="2" min="0" name="financial.capex_cad_per_wac" step="any" title="AC-side cost. Allowed range: 0 to 2 CAD/W_ac." type="number" value=""/><small>AC-side cost. Allowed range: 0 to 2 CAD/W_ac.</small>
+</div>
+<div class="field">
+<label for="financial.om_cad_per_kwdc_yr">PV fixed O&amp;M (CAD/kW_dc-yr)</label><input id="financial.om_cad_per_kwdc_yr" max="100" min="0" name="financial.om_cad_per_kwdc_yr" step="any" title="PV fixed O&amp;M. Allowed range: 0 to 100 CAD/kW_dc-yr." type="number" value=""/><small>PV fixed O&amp;M. Allowed range: 0 to 100
+                  CAD/kW_dc-yr.</small>
+</div>
+<div class="field">
+<label for="financial.discount_pct">Discount rate (%)</label><input id="financial.discount_pct" max="15" min="0" name="financial.discount_pct" step="any" title="Discount rate. Allowed range: 0 to 15 %." type="number" value=""/><small>Discount rate. Allowed range: 0 to 15 %.</small>
+</div>
+<div class="field">
+<label for="financial.life_yr">Project life (years)</label><input id="financial.life_yr" max="40" min="10" name="financial.life_yr" step="any" title="Project life. Allowed range: 10 to 40 years." type="number" value=""/><small>Project life. Allowed range: 10 to 40 years.</small>
+</div>
+<div class="field">
+<label for="financial.degradation_pct">PV degradation (%/year)</label><input id="financial.degradation_pct" max="2" min="0" name="financial.degradation_pct" step="any" title="PV degradation. Allowed range: 0 to 2 %/year." type="number" value=""/><small>PV degradation. Allowed range: 0 to 2 %/year.</small>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="page8">
+<h1>Summary</h1>
+<div class="scroll">
+<table hidden="">
+<thead>
+<tr>
+<th>ID</th>
+<th>Output</th>
+<th>Unit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O-01</td>
+<td>Modules</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>O-02</td>
+<td>DC rating</td>
+<td>MW_dc</td>
+<td></td>
+</tr>
+<tr>
+<td>O-03</td>
+<td>AC rating</td>
+<td>MW_ac</td>
+<td></td>
+</tr>
+<tr>
+<td>O-04</td>
+<td>DC/AC ratio</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>O-05</td>
+<td>PV energy at POI</td>
+<td>MWh</td>
+<td></td>
+</tr>
+<tr>
+<td>O-06</td>
+<td>Specific yield</td>
+<td>kWh/kWp</td>
+<td></td>
+</tr>
+<tr>
+<td>O-07</td>
+<td>Capacity factor</td>
+<td>%</td>
+<td></td>
+</tr>
+<tr>
+<td>O-08</td>
+<td>POA insolation</td>
+<td>kWh/m²</td>
+<td></td>
+</tr>
+<tr>
+<td>O-09</td>
+<td>Performance ratio</td>
+<td>%</td>
+<td></td>
+</tr>
+<tr>
+<td>O-10</td>
+<td>Clipping loss</td>
+<td>% of DC</td>
+<td></td>
+</tr>
+<tr>
+<td>O-11</td>
+<td>Allowed string length</td>
+<td>modules</td>
+<td></td>
+</tr>
+<tr>
+<td>O-12</td>
+<td>Row pitch</td>
+<td>m</td>
+<td></td>
+</tr>
+<tr>
+<td>O-13</td>
+<td>Ground cover ratio</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>O-14</td>
+<td>Land area</td>
+<td>ha</td>
+<td></td>
+</tr>
+<tr>
+<td>O-15</td>
+<td>Curtailment, PV only</td>
+<td>MWh and %</td>
+<td></td>
+</tr>
+<tr>
+<td>O-16</td>
+<td>Curtailment, PV + battery</td>
+<td>MWh and %</td>
+<td></td>
+</tr>
+<tr>
+<td>O-17</td>
+<td>Battery energy charged (PV / clipped / grid)</td>
+<td>MWh</td>
+<td></td>
+</tr>
+<tr>
+<td>O-18</td>
+<td>Battery energy discharged</td>
+<td>MWh</td>
+<td></td>
+</tr>
+<tr>
+<td>O-19</td>
+<td>Battery losses</td>
+<td>MWh</td>
+<td></td>
+</tr>
+<tr>
+<td>O-20</td>
+<td>Equivalent full cycles</td>
+<td>per year</td>
+<td></td>
+</tr>
+<tr>
+<td>O-21</td>
+<td>Qualified capacity</td>
+<td>kW</td>
+<td></td>
+</tr>
+<tr>
+<td>O-22</td>
+<td>Capture price (both cases)</td>
+<td>CAD/MWh</td>
+<td></td>
+</tr>
+<tr>
+<td>O-23</td>
+<td>Year-1 revenue (both cases)</td>
+<td>k CAD</td>
+<td></td>
+</tr>
+<tr>
+<td>O-24</td>
+<td>LCOE of PV</td>
+<td>CAD/MWh</td>
+<td></td>
+</tr>
+<tr>
+<td>O-25</td>
+<td>LCOS of battery</td>
+<td>CAD/MWh</td>
+<td></td>
+</tr>
+<tr>
+<td>O-26</td>
+<td>NPV, PV only</td>
+<td>million CAD</td>
+<td></td>
+</tr>
+<tr>
+<td>O-27</td>
+<td>NPV, PV + battery</td>
+<td>million CAD</td>
+<td></td>
+</tr>
+<tr>
+<td>O-28</td>
+<td>Incremental NPV</td>
+<td>million CAD</td>
+<td></td>
+</tr>
+<tr>
+<td>O-29</td>
+<td>Payback</td>
+<td>years</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>O-36 Messages</h2>
+<p id="messages"></p>
+</section>
+<section class="page" id="page9">
+<h1>Monthly</h1>
+<div class="scroll">
+<table hidden="">
+<thead>
+<tr>
+<th>Month</th>
+<th>GHI (kWh/m²)</th>
+<th>POA (kWh/m²)</th>
+<th>PV energy (MWh)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jan</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Feb</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mar</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Apr</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>May</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Jun</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Jul</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Aug</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sep</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Oct</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Nov</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dec</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Monthly insolation (kWh/m²)</h2>
+<div class="chart" hidden=""></div>
+<h2>Monthly PV energy (MWh)</h2>
+<div class="chart" hidden=""></div>
+</section>
+<section class="page" id="page10">
+<h1>PV loss diagram</h1>
+<div class="scroll">
+<table hidden="">
+<thead>
+<tr>
+<th>Loss stage</th>
+<th>Energy lost (MWh)</th>
+<th>Loss (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POA starting energy</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Soiling</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mismatch</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DC wiring</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Nameplate</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Inverter efficiency</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Clipping</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>AC wiring</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Transformer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Availability</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PV energy at POI</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>PV loss diagram</h2>
+<div class="chart" hidden=""></div>
+</section>
+<section class="page" id="page11">
+<h1>Dispatch (week)</h1>
+<label>Week starting <input type="date"/></label>
+<h2>
+            Hourly power flows (kW): PV to grid, battery to grid, PV to battery,
+            clipped to battery, curtailed, grid to battery
+          </h2>
+<div class="chart" hidden=""></div>
+<h2>Stored energy (kWh)</h2>
+<div class="chart" hidden=""></div>
+<h2>Market price (CAD/MWh)</h2>
+<div class="chart" hidden=""></div>
+</section>
+<section class="page" id="page12">
+<h1>PV vs PV + battery</h1>
+<div class="scroll">
+<table hidden="">
+<thead>
+<tr>
+<th>Output</th>
+<th>Unit</th>
+<th>PV only</th>
+<th>PV + battery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curtailment, PV only</td>
+<td>MWh and %</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Curtailment, PV + battery</td>
+<td>MWh and %</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Battery energy charged (PV / clipped / grid)</td>
+<td>MWh</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Battery energy discharged</td>
+<td>MWh</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Battery losses</td>
+<td>MWh</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Equivalent full cycles</td>
+<td>per year</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Qualified capacity</td>
+<td>kW</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Capture price (both cases)</td>
+<td>CAD/MWh</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Year-1 revenue (both cases)</td>
+<td>k CAD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>LCOE of PV</td>
+<td>CAD/MWh</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>LCOS of battery</td>
+<td>CAD/MWh</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NPV, PV only</td>
+<td>million CAD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NPV, PV + battery</td>
+<td>million CAD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Incremental NPV</td>
+<td>million CAD</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>
+            Year-1 revenue by stream (CAD): PV energy, battery-added energy,
+            capacity
+          </h2>
+<div class="chart" hidden=""></div>
+</section>
+<section class="page" id="page13">
+<h1>Cash flow</h1>
+<div class="scroll">
+<table hidden="">
+<thead>
+<tr>
+<th>Year</th>
+<th>PV revenue</th>
+<th>PV + battery revenue</th>
+<th>O&amp;M</th>
+<th>Replacement</th>
+<th>Net</th>
+<th>Discounted</th>
+<th>Cumulative</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</section>
+<section class="page" id="page14">
+<h1>Single-axis tracking</h1>
+<p>Choose mounting and rotation limit on System design.</p>
+<div class="scroll">
+<table hidden="">
+<thead>
+<tr>
+<th>Mounting</th>
+<th>Annual energy (MWh)</th>
+<th>Gain (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Single-axis</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="page" id="page15">
+<h1>Battery dispatch optimization</h1>
+<p id="optStatus">Run a simulation first.</p>
+<button type="button" id="compareDispatch" disabled>Run dispatch comparison</button>
+<p id="optGain" aria-live="polite"></p>
+<div class="scroll"><table hidden><thead><tr><th>Metric</th><th>Rule-based</th><th>Optimized</th></tr></thead><tbody><tr><td>Annual net revenue (CAD)</td><td></td><td></td></tr><tr><td>Grid charging cost (CAD)</td><td></td><td></td></tr><tr><td>Capacity revenue (CAD)</td><td></td><td></td></tr><tr><td>Battery discharge (MWh)</td><td></td><td></td></tr><tr><td>Curtailment (MWh)</td><td></td><td></td></tr><tr><td>Equivalent full cycles</td><td></td><td></td></tr><tr><td>Incremental NPV (CAD)</td><td></td><td></td></tr><tr><td>Capacity shortfall hours</td><td></td><td></td></tr><tr><td>Year-end stored energy (kWh)</td><td></td><td></td></tr></tbody></table></div>
+<label>Week starting <input type="date" id="optWeek" disabled></label>
+<div class="chart" hidden></div><div class="chart" hidden></div>
+<p>Daily perfect-price foresight using discrete SOC states; approximate optimization, not a guaranteed annual optimum. Lifetime NPV uses rule-based dispatch after year one. Revenue excludes wear cost; the optimization objective includes wear cost.</p>
+</section>
+<section class="page" id="page16">
+<h1>Methodology</h1>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Outputs</th>
+<th>Inputs</th>
+<th>Source</th>
+<th>Why</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sun position</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Irradiance on array</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Cell temperature</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DC power and losses</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Inverter and clipping</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Row spacing and land</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>String sizing</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Export limit and curtailment</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Battery energy model</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Battery operating rule</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Capacity service</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>LCOE, LCOS and NPV</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Battery operating rule</h2>
+<p></p>
+</section>
+</main>
+</div>
+<footer>No files loaded.</footer>
+<script>'use strict';
+// EECS 4623 G02. Course equations: M1 §§3,5,10,11,14; M2 2.1,2.10,2.14,2.18–21;
+// M3 A.1–A.7,C.4,E.4,E.6,F.1. SAM-inspired simplified storage and dispatch.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), sum=a=>a.reduce((s,x)=>s+x,0), ratio=(a,b)=>b?a/b:0;
+const rad=x=>x*Math.PI/180, deg=x=>x*180/Math.PI, sin=x=>Math.sin(rad(x)), cos=x=>Math.cos(rad(x));
+const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const fields=$$('input[name],select[name]').filter(e=>e.name.includes('.'));
+let weather=null,market=null,result=null,files={project:'',weather:'',market:''},extra={};
+function get(o,k){return k.split('.').reduce((v,p)=>v?.[p],o)}
+function set(o,k,v){let a=k.split('.');let p=o;while(a.length>1){let x=a.shift();p=p[x]??={}}p[a[0]]=v}
+function readInputs(){let p=JSON.parse(JSON.stringify(extra));for(const e of fields){let v=e.value.trim();if(!v){set(p,e.name,undefined);continue;}set(p,e.name,e.type==='number'?Number(v):v)}return p}
+function invalidate(){result=null;$('#compareDispatch').disabled=true;$('#optWeek').disabled=true;$('#optStatus').textContent='Run a simulation first.';$('#optGain').textContent='';for(let i=8;i<=15;i++)for(const e of $$(`#page${i} table,#page${i} .chart`))e.hidden=true;$('#export').disabled=true;$('#messages').textContent='';}
+function status(){for(const [k,id] of [['project','projectFile'],['weather','weather'],['market','market']])$('#status-'+id).textContent=files[k]||'Not loaded'; $('footer').textContent=Object.entries(files).map(([k,v])=>`${k}: ${v||'not loaded'}`).join(' · ') }
+function error(e){$('#messages').textContent=e.message||String(e);$('#p8').checked=true;$('.notice').textContent=e.message||String(e)}
+function parseCSV(text,kind){let lines=text.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/), head=lines.shift().split(',').map(x=>x.trim());let required=kind==='weather'?['timestamp','ghi','dni','dhi','t_amb','wind']:['timestamp','price_cad_per_mwh'];if(required.some(k=>!head.includes(k)))throw Error('Missing '+kind+' CSV columns');if(lines.length!==8760)throw Error(kind+' CSV must have 8760 rows');let previous=null;return lines.map((line,i)=>{let a=line.split(',').map(x=>x.trim()),r={};if(a.length!==head.length)throw Error('Invalid CSV row '+(i+2));head.forEach((k,j)=>{if(k==='timestamp')r[k]=a[j];else if(required.includes(k)||k==='export_limit_kw'){if(k==='export_limit_kw'&&!a[j])r[k]=null;else{if(!a[j]||!Number.isFinite(Number(a[j])))throw Error('Invalid '+k+' at row '+(i+2));r[k]=Number(a[j]);}}});let m=r.timestamp.match(/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)$/);if(!m)throw Error('Invalid timestamp row '+(i+2));let [y,mo,d,h,mi]=m.slice(1).map(Number);let day=new Date(Date.UTC(y,mo-1,d));if(day.getUTCMonth()!==mo-1||day.getUTCDate()!==d||h>24||mi!==0)throw Error('Invalid date/hour row '+(i+2));let time=Date.UTC(y,mo-1,d,h,mi);if(previous!==null&&time-previous!==3600000)throw Error('Nonconsecutive hourly timestamps');previous=time;let mid=new Date(time-1800000);r.day=mid.toISOString().slice(0,10);r.month=mid.getUTCMonth();r.hour=mid.getUTCHours();r.weekday=mid.getUTCDay();r.n=Math.floor((Date.UTC(mid.getUTCFullYear(),mid.getUTCMonth(),mid.getUTCDate())-Date.UTC(mid.getUTCFullYear(),0,1))/86400000)+1;r.ct=r.hour+.5;if(kind==='weather'&&['ghi','dni','dhi','wind'].some(k=>r[k]<0))throw Error('Negative weather value');if(r.export_limit_kw<0)throw Error('Negative export limit');return r})}
+function validate(p){if(p.site?.name?.length>40)throw Error('Site name must be 1–40 characters');if(!weather)throw Error('Load the weather CSV first.');for(const e of fields){if(e.name.startsWith('battery.')&&p.battery?.enabled==='no'&&e.name!=='battery.enabled')continue;if(e.name==='grid.flat_price_cad_per_mwh'&&p.grid?.revenue_mode==='market'&&!e.value)continue;if(!e.value.trim())throw Error('Missing input: '+e.name);if(e.type==='number'&&(!Number.isFinite(Number(e.value))||e.min!==''&&Number(e.value)<Number(e.min)||e.max!==''&&Number(e.value)>Number(e.max))) {if(!(e.name==='battery.rte_pct'&&Number(e.value)===100))throw Error('Out of range: '+e.name+' (allowed '+e.min+' to '+e.max+')')}}
+let {site,module:m,inverter:i,array:a,battery:b,grid:g}=p;if(site.std_meridian_west%15)throw Error('Standard meridian must be a multiple of 15');if([m.p_stc_w,m.voc_v,m.vmp_v,m.length_m,m.width_m,i.p_ac_kw,i.count,i.eff_pct,i.vdc_max_v,i.mppt_min_v,i.mppt_max_v].some(x=>!(x>0))||i.eff_pct>100||i.mppt_min_v>=i.mppt_max_v||m.vmp_v>=m.voc_v)throw Error('Invalid module or inverter specifications');if([a.modules_per_string,a.strings,i.count,p.financial.life_yr].some(x=>!Number.isInteger(x)))throw Error('Counts and lifetime must be integers');if(a.shade_free_start<'08:00'||a.shade_free_end>'16:00'||a.shade_free_start>=a.shade_free_end)throw Error('Invalid shading window');if(g.revenue_mode==='market'&&!market)throw Error('Load market CSV for market revenue mode');if(market&&market.some((r,j)=>r.timestamp!==weather[j].timestamp))throw Error('Market and weather timestamps differ');if(b.enabled==='yes'&&(!(b.soc_min_pct<=b.soc_init_pct&&b.soc_init_pct<=b.soc_max_pct&&b.soc_min_pct<b.soc_max_pct)||b.capacity_start_h>=b.capacity_end_h||b.rte_pct<=0||b.rte_pct>100))throw Error('Invalid battery SOC, efficiency or capacity window');}
+// M3 solar geometry; conventional equation-of-time approximation; midpoint of end-of-hour data.
+function calculateSunPosition(n,ct,site,solarTime=false){let d=23.45*sin(360*(n-81)/365),B=360*(n-81)/364,E=9.87*sin(2*B)-7.53*cos(B)-1.5*sin(B),st=solarTime?ct:ct+(4*(site.std_meridian_west-site.lon_west)+E)/60,H=15*(12-st),L=site.lat;let alt=deg(Math.asin(clamp(cos(L)*cos(d)*cos(H)+sin(L)*sin(d),-1,1)));let az=deg(Math.atan2(cos(d)*sin(H),sin(L)*cos(d)*cos(H)-cos(L)*sin(d)));return {alt,az}}
+function calculateSingleAxisTracking(s,limit){let w=clamp(deg(Math.atan2(cos(s.alt)*sin(s.az),sin(s.alt))),-limit,limit);return {tilt:Math.abs(w),az:w>=0?90:-90}}
+function calculateIrradiance(w,s,tilt,az,p){let c=clamp(cos(s.alt)*cos(s.az-az)*sin(tilt)+sin(s.alt)*cos(tilt),-1,1);return {aoi:deg(Math.acos(c)),poa:Math.max(0,(s.alt>0?w.dni*Math.max(0,c):0)+w.dhi*(1+cos(tilt))/2+p.site.albedo*w.ghi*(1-cos(tilt))/2)}}
+function calculateCellTemperature(w,poa,m){return w.t_amb+(m.noct_c-20)*poa/800}
+function calculateInverterClipping(dc,acRating,eff){let ac=Math.min(dc*eff,acRating),clip=Math.max(0,dc-acRating/eff);return {ac,clip,loss:dc-clip-ac}}
+function calculateStringSizing(p){let m=p.module,a=p.array,i=p.inverter, voc=m.voc_v*(1+m.beta_voc_pct/100*(a.t_min_c-25)),vmp=m.vmp_v*(1+m.gamma_vmp_pct/100*(a.t_cell_max_c-25));if(voc<=0||vmp<=0)throw Error('Invalid temperature corrected voltage');return {min:Math.ceil(i.mppt_min_v/vmp),max:Math.floor(Math.min(i.vdc_max_v/voc,i.mppt_max_v/(m.vmp_v*(1+m.gamma_vmp_pct/100*(a.t_min_c-25)))))}}
+function calculateRowSpacing(p,N){let a=p.array,m=p.module,clock=x=>Number(x.split(':')[0])+Number(x.split(':')[1])/60,start=clock(a.shade_free_start),end=clock(a.shade_free_end),gap=0;for(let t=start;t<=end+1e-8;t+=1/60){let s=calculateSunPosition(355,Math.min(t,end),p.site,true);if(s.alt<=0)throw Error('Shading design window includes sun below horizon');gap=Math.max(gap,m.length_m*sin(a.tilt_deg)*Math.abs(cos(s.az-a.azimuth_deg))/Math.tan(rad(s.alt)))}let pitch=m.length_m*cos(a.tilt_deg)+gap;return {pitch,gcr:m.length_m/pitch,land:N*m.width_m*pitch*(1+a.land_allowance_pct/100)/10000}}
+function calculateDCPower(p,mode){let m=p.module,i=p.inverter,a=p.array,l=p.losses,N=a.modules_per_string*a.strings,dcRating=N*m.p_stc_w/1000,acRating=i.count*i.p_ac_kw,loss=Array(12).fill(0),monthly=Array.from({length:12},()=>[0,0,0]);let rows=weather.map((w,j)=>{let s=calculateSunPosition(w.n,w.ct,p.site),o=mode==='single-axis'?calculateSingleAxisTracking(s,p.array.tracker_rmax_deg):{tilt:a.tilt_deg,az:a.azimuth_deg},g=calculateIrradiance(w,s,o.tilt,o.az,p),temp=calculateCellTemperature(w,g.poa,m),ideal=dcRating*g.poa/1000,x=ideal;loss[0]+=ideal;let next=Math.max(0,x*(1+m.gamma_p_pct/100*(temp-25)));loss[1]+=x-next;x=next;['soiling_pct','mismatch_pct','dc_wiring_pct','nameplate_pct'].forEach((k,z)=>{let y=x*(1-l[k]/100);loss[z+2]+=x-y;x=y});let dc=x,iv=calculateInverterClipping(dc,acRating,i.eff_pct/100);loss[6]+=iv.loss;loss[7]+=iv.clip;x=iv.ac;['ac_wiring_pct','transformer_pct','availability_pct'].forEach((k,z)=>{let y=x*(k==='availability_pct'?l[k]/100:1-l[k]/100);loss[z+8]+=x-y;x=y});loss[11]+=x;monthly[w.month][0]+=w.ghi/1000;monthly[w.month][1]+=g.poa/1000;monthly[w.month][2]+=x/1000;let price=p.grid.revenue_mode==='flat'?p.grid.flat_price_cad_per_mwh:market[j].price_cad_per_mwh,limit=market?.[j]?.export_limit_kw??p.grid.poi_limit_kw;if(p.grid.curtail_negative==='yes'&&price<0)limit=0;return {...w,sun_altitude_deg:s.alt,sun_azimuth_deg:s.az,aoi_deg:g.aoi,poa_wm2:g.poa,t_cell_c:temp,p_dc_kw:dc,p_ac_kw:iv.ac,p_clip_kw:iv.clip,pv_poi_kw:x,price_cad_per_mwh:price,export_limit_kw:limit}});return {rows,N,dcRating,acRating,loss:loss.map(x=>x/1000),monthly,energy:loss[11]/1000,poa:sum(monthly.map(x=>x[1])),dcEnergy:sum(rows.map(r=>r.p_dc_kw))/1000}}
+// M1 §10 efficiency and energy duration; SAM-inspired AC-coupled dispatch.
+function calculateBatteryEnergy(b,capacity){let eta=Math.sqrt(b.rte_pct/100),min=capacity*b.soc_min_pct/100,max=capacity*b.soc_max_pct/100;return {eta,min,max,initial:capacity*b.soc_init_pct/100}}
+function calculateCapacityService(b,m){return b.capacity_enabled==='yes'?Math.min(b.power_kw,(m.max-m.min)*m.eta/(b.capacity_end_h-b.capacity_start_h)):0}
+function calculateCurtailment(pv,limit){return Math.max(0,pv-limit)}
+function calculateBatteryDispatch(rows,p,capacity,factor=1,mode='rule',keep=false){let b=p.battery||{},enabled=b.enabled==='yes',m=enabled?calculateBatteryEnergy(b,capacity):{eta:1,min:0,max:0,initial:0},q=enabled?calculateCapacityService(b,m):0,E=m.initial,stat={pvCurt:0,curt:0,pvCharge:0,gridCharge:0,dis:0,loss:0,pvRevenue:0,directRevenue:0,disRevenue:0,gridCost:0,pvExport:0,export:0,opp:0,capacity:q,capacityRevenue:q*(b.capacity_cad_per_kw_yr||0),short:0,rows:[]};let eligible=r=>q>0&&r.weekday>0&&r.weekday<6&&(b.capacity_months||'').split(',').map(x=>x.trim().toLowerCase()).includes(months[r.month].toLowerCase());
+for(let start=0;start<rows.length;){let end=start+1;while(end<rows.length&&rows[end].day===rows[start].day)end++;let day=rows.slice(start,end),h=enabled?(b.arb_hours||Math.min(12,Math.ceil((m.max-m.min)/(m.eta*b.power_kw)))):0,rank=day.map((r,i)=>i).sort((i,j)=>day[i].price_cad_per_mwh-day[j].price_cad_per_mwh||i-j),low=new Set(rank.slice(0,h)),high=new Set(rank.slice(-h||rank.length)),margin=h?day[rank[rank.length-h]].price_cad_per_mwh-day[rank[h-1]].price_cad_per_mwh/(m.eta*m.eta)-(b.wear_cad_per_mwh||0):0;
+// Optimized option: discrete-state daily perfect-foresight DP, with same physical constraints.
+let plan=enabled&&mode==='optimized'?optimizeDay(day,p,m,E,q,eligible,factor):null;
+for(let j=0;j<day.length;j++){let r=day[j],pv=r.pv_poi_kw*factor,L=r.export_limit_kw,price=r.price_cad_per_mwh,base=Math.min(pv,L),surplus=pv-base,pc=0,gc=0,dis=0,capHour=eligible(r)&&r.hour>=b.capacity_start_h&&r.hour<b.capacity_end_h,remaining=eligible(r)?Math.max(0,b.capacity_end_h-Math.max(r.hour,b.capacity_start_h)):0,reserve=q*remaining/m.eta,head=L-base;
+if(enabled){let chmax=Math.max(0,Math.min(b.power_kw,(m.max-E)/m.eta)),dmax=Math.max(0,Math.min(b.power_kw,(E-m.min)*m.eta));if(plan){({pc,gc,dis}=plan[j]);pc=Math.min(pc,pv,chmax);gc=Math.min(gc,chmax-pc);dis=Math.min(dis,dmax,Math.max(0,L-Math.min(pv-pc,L)));}else if(capHour&&head>0){dis=Math.min(q,dmax,head)}else{pc=Math.min(surplus,chmax);let need=Math.max(0,(m.min+reserve-E)/m.eta-pc);if(eligible(r)&&r.hour<b.capacity_start_h&&need>0){pc=Math.min(pv,chmax,pc+need);need=Math.max(0,(m.min+reserve-E)/m.eta-pc);if(b.grid_charging==='yes')gc=Math.min(chmax-pc,need)}if(b.strategy==='combined'&&margin>0&&low.has(j)&&b.grid_charging==='yes')gc=Math.max(gc,chmax-pc);if(pc+gc<1e-9&&(b.strategy==='surplus'||margin>0&&high.has(j))&&price>=0){dis=Math.min(dmax,head,Math.max(0,(E-m.min-reserve)*m.eta))}}if(pc+gc>1e-8)dis=0;E=clamp(E+(pc+gc)*m.eta-dis/m.eta,m.min,m.max)}let direct=Math.min(pv-pc,L),curt=Math.max(0,pv-pc-direct),exp=direct+dis;if(capHour&&dis+1e-6<Math.min(q,Math.max(0,L-direct)))stat.short++;stat.pvCurt+=surplus/1000;stat.curt+=curt/1000;stat.pvCharge+=pc/1000;stat.gridCharge+=gc/1000;stat.dis+=dis/1000;stat.loss+=((pc+gc)*(1-m.eta)+dis*(1/m.eta-1))/1000;stat.pvRevenue+=base*price/1000;stat.directRevenue+=direct*price/1000;stat.disRevenue+=dis*price/1000;stat.gridCost+=gc*price/1000;stat.pvExport+=base/1000;stat.export+=exp/1000;stat.opp+=Math.max(0,pc-surplus)*price/1000;if(keep)stat.rows.push({...r,pv_poi_kw:pv,pv_to_grid_kw:direct,pv_to_batt_kw:pc,clip_to_batt_kw:0,grid_to_batt_kw:gc,batt_to_grid_kw:dis,curtailed_kw:curt,export_kw:exp,soc_kwh:E});}start=end}
+stat.revenue=stat.directRevenue+stat.disRevenue-stat.gridCost+stat.capacityRevenue;stat.cycles=ratio(stat.dis*1000,m.max-m.min);stat.balance=stat.pvCharge+stat.gridCharge-stat.dis-stat.loss-(E-m.initial)/1000;stat.final=E;stat.initial=m.initial;return stat}
+// Daily dynamic programming over 25 SOC levels plus initial SOC. Approximate, not SAM's solver.
+function optimizeDay(day,p,m,initial,q,eligible,factor){let b=p.battery,K=24,states=Array.from({length:K+1},(_,i)=>m.min+(m.max-m.min)*i/K);states.push(initial);let n=states.length,T=day.length,values=new Float64Array(n),choices=Array.from({length:T},()=>new Int16Array(n));let terminalPrice=Math.max(0,...day.map(r=>r.price_cad_per_mwh));for(let i=0;i<n;i++)values[i]=states[i]*m.eta*terminalPrice/1000;for(let t=T-1;t>=0;t--){let r=day[t],pv=r.pv_poi_kw*factor,L=r.export_limit_kw,price=r.price_cad_per_mwh,base=Math.min(pv,L),surplus=pv-base,cap=eligible(r)&&r.hour>=b.capacity_start_h&&r.hour<b.capacity_end_h,next=new Float64Array(n);for(let i=0;i<n;i++){let best=-Infinity,idx=i;for(let j=0;j<n;j++){let delta=states[j]-states[i],ch=Math.max(0,delta/m.eta),dis=Math.max(0,-delta*m.eta);if(ch>b.power_kw+1e-7||dis>b.power_kw+1e-7||dis>L-base+1e-7)continue;let pc=Math.min(ch,pv),gc=ch-pc;if(b.grid_charging!=='yes'&&gc>1e-7)continue;if(b.strategy==='surplus'&&(pc>surplus+1e-7||gc>1e-7)&&!eligible(r))continue;let direct=Math.min(pv-pc,L),short=cap?Math.max(0,Math.min(q,L-direct)-dis):0;let score=values[j]+(price*(direct+dis-gc)-b.wear_cad_per_mwh*dis-short*1e6)/1000;if(score>best){best=score;idx=j}}next[i]=best;choices[t][i]=idx}values=next}let i=n-1;return day.map((r,t)=>{let j=choices[t][i],d=states[j]-states[i],ch=Math.max(0,d/m.eta),pc=Math.min(ch,r.pv_poi_kw*factor);i=j;return {pc,gc:ch-pc,dis:Math.max(0,-d*m.eta)}})}
+function calculateOptimizedDispatch(rows,p,capacity,factor=1,keep=false){return calculateBatteryDispatch(rows,p,capacity,factor,'optimized',keep)}
+// M2 2.18–2.21, 2.24; SAM-style discounted energy/cost metrics.
+function calculateFinancials(p,pv,first,mode){let f=p.financial,b=p.battery||{},on=b.enabled==='yes',capPV=1000*(pv.dcRating*f.capex_cad_per_wdc+pv.acRating*f.capex_cad_per_wac),capB=on?b.energy_kwh*b.cost_cad_per_kwh+b.power_kw*b.cost_cad_per_kw:0,omPV=pv.dcRating*f.om_cad_per_kwdc_yr,omB=on?b.power_kw*b.om_cad_per_kw_yr:0,npvPV=-capPV,npv=-capPV-capB,costPV=capPV,costB=capB,energyPV=0,energyB=0,inc=-capPV-capB,pay='never',cash=[[0,0,0,0,0,-capPV-capB,-capPV-capB,-capPV-capB]];for(let y=1;y<=f.life_yr;y++){let factor=(1-f.degradation_pct/100)**(y-1),capacity=on?b.energy_kwh*(1-b.fade_pct/100)**(b.replace_year>0&&y>=b.replace_year?y-b.replace_year:y-1):0,rep=on&&y===b.replace_year?b.energy_kwh*b.replace_cad_per_kwh:0; // lifetime uses rule dispatch for speed; optimized year-one only
+let s=y===1?first:calculateBatteryDispatch(pv.rows,p,capacity,factor,'rule'),wear=on?s.dis*b.wear_cad_per_mwh:0,cfPV=s.pvRevenue-omPV,cf=s.revenue-omPV-omB-rep-wear,df=(1+f.discount_pct/100)**(-y);npvPV+=cfPV*df;npv+=cf*df;costPV+=omPV*df;costB+=(omB+rep)*df;energyPV+=s.pvExport*df;energyB+=s.dis*df;let prev=inc;inc+=cf;if(pay==='never'&&inc>=0&&cf>0)pay=y-1-prev/cf;cash.push([y,s.pvRevenue,s.revenue,omPV+omB,rep,cf,cf*df,inc])}return {npvPV,npv,inc:npv-npvPV,lcoe:energyPV?costPV/energyPV:null,lcos:energyB?costB/energyB:null,pay,cash}}
+const fmt=(v,d=0)=>v===null||v===undefined?'N/A':typeof v==='number'?(Number.isFinite(v)?v.toFixed(d):'N/A'):String(v);
+function fill(selector,values,offset=0){let rows=$$(selector+' tbody tr');values.forEach((v,i)=>{let cells=rows[i]?.cells;if(cells)v.forEach((x,j)=>{if(cells[j+offset])cells[j+offset].textContent=x})})}
+function chart(el,series,labels,unit){if(!el)return;el.hidden=false;el.replaceChildren();let ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 760 245');svg.setAttribute('role','img');svg.setAttribute('aria-label',unit);let add=(tag,attrs,txt)=>{let x=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>x.setAttribute(k,v));if(txt!==undefined)x.textContent=txt;svg.append(x)};let all=series.flatMap(s=>s.values),lo=Math.min(0,...all),hi=Math.max(1,...all),X=i=>65+670*i/Math.max(1,labels.length-1),Y=v=>205-175*(v-lo)/(hi-lo);for(let j=0;j<=4;j++){let v=lo+(hi-lo)*j/4;add('line',{x1:65,x2:735,y1:Y(v),y2:Y(v),stroke:'#dbe4df'});add('text',{x:59,y:Y(v)+4,'text-anchor':'end','font-size':10,fill:'#344'},fmt(v,1))}add('text',{x:65,y:15,'font-size':12,fill:'#344'},unit);let colors=['#16805d','#2563eb','#d97706','#9333ea','#dc2626','#64748b'];series.forEach((s,i)=>add('polyline',{points:s.values.map((v,j)=>`${X(j)},${Y(v)}`).join(' '),fill:'none',stroke:colors[i%colors.length],'stroke-width':2}));let step=Math.max(1,Math.ceil(labels.length/8));labels.forEach((l,i)=>{if(i%step===0||i===labels.length-1)add('text',{x:X(i),y:222,'text-anchor':'middle','font-size':9,fill:'#344'},l)});add('text',{x:400,y:240,'text-anchor':'middle','font-size':10,fill:'#344'},labels.length>24?'Local standard time':'Period / category');el.append(svg);let legend=document.createElement('div');legend.className='legend';series.forEach((s,i)=>{let span=document.createElement('span');span.style.color=colors[i%colors.length];span.textContent='● '+s.name;legend.append(span)});el.append(legend)}
+function renderWeek(){if(!result)return;let date=$('#page11 input').value,rows=result.s.rows,start=rows.findIndex(r=>r.day>=date);if(start<0)start=0;let a=rows.slice(start,start+168),labels=a.map(r=>r.timestamp.slice(5)),c=$$('#page11 .chart');chart(c[0],['pv_to_grid_kw','batt_to_grid_kw','pv_to_batt_kw','clip_to_batt_kw','curtailed_kw','grid_to_batt_kw','export_limit_kw'].map(k=>({name:k.replaceAll('_',' '),values:a.map(r=>r[k])})),labels,'Power (kW)');chart(c[1],[{name:'Stored energy',values:a.map(r=>r.soc_kwh)}],labels,'Energy (kWh)');chart(c[2],[{name:'Price',values:a.map(r=>r.price_cad_per_mwh)}],labels,'Price (CAD/MWh)')}
+function render(r){let {p,pv,s,f,spacing,strings,fixed,tracking,rule,opt}=r,cur=x=>`${fmt(x)} / ${fmt(100*ratio(x,pv.energy),2)}%`,capturePV=ratio(s.pvRevenue,s.pvExport),capture=ratio(s.directRevenue+s.disRevenue-s.gridCost,s.export-s.gridCharge),values=[fmt(pv.N),fmt(pv.dcRating/1000,3),fmt(pv.acRating/1000,3),fmt(pv.dcRating/pv.acRating,3),fmt(pv.energy),fmt(pv.energy*1000/pv.dcRating),fmt(100*pv.energy*1000/(8760*pv.dcRating),1),fmt(pv.poa),fmt(100*ratio(pv.energy*1000/pv.dcRating,pv.poa),1),fmt(100*ratio(pv.loss[7],pv.dcEnergy),2),`${strings.min}–${strings.max}`,fmt(spacing.pitch,2),fmt(spacing.gcr,3),fmt(spacing.land,2),cur(s.pvCurt),cur(s.curt),`${fmt(s.pvCharge)} / 0 / ${fmt(s.gridCharge)}`,fmt(s.dis),fmt(s.loss),fmt(s.cycles),fmt(s.capacity),`${fmt(capturePV,1)} / ${fmt(capture,1)}`,`${fmt(s.pvRevenue/1000)} / ${fmt(s.revenue/1000)}`,fmt(f.lcoe,1),fmt(f.lcos,1),fmt(f.npvPV/1e6,2),fmt(f.npv/1e6,2),fmt(f.inc/1e6,2),fmt(f.pay,1)];fill('#page8',values.map(x=>[x]),3);let totals=[0,1,2].map(i=>sum(pv.monthly.map(x=>x[i])));fill('#page9',[...pv.monthly,totals].map(x=>x.map(v=>fmt(v))),1);fill('#page10',pv.loss.map(x=>[fmt(x,2),fmt(100*ratio(x,pv.loss[0]),2)]),1);let comp=[[cur(s.pvCurt),cur(s.curt)],[cur(s.pvCurt),cur(s.curt)],['0',values[16]],['0',values[17]],['0',values[18]],['0',values[19]],['0',values[20]],[fmt(capturePV,1),fmt(capture,1)],[fmt(s.pvRevenue/1000),fmt(s.revenue/1000)],[values[23],values[23]],['N/A',values[24]],[values[25],values[25]],[values[25],values[26]],['0',values[27]]];fill('#page12',comp,2);let body=$('#page13 tbody');body.replaceChildren();f.cash.forEach(row=>{let tr=body.insertRow();row.forEach((x,i)=>tr.insertCell().textContent=fmt(x,i?2:0))});fill('#page14',[[fmt(fixed.energy),'0'],[fmt(tracking.energy),fmt(100*ratio(tracking.energy-fixed.energy,fixed.energy),2)]],1);for(let i=8;i<=15;i++)for(let e of $$(`#page${i} table`))e.hidden=false;let c=$$('#page9 .chart');chart(c[0],[{name:'GHI',values:pv.monthly.map(x=>x[0])},{name:'POA',values:pv.monthly.map(x=>x[1])}],months,'Insolation (kWh/m²)');chart(c[1],[{name:'PV energy',values:pv.monthly.map(x=>x[2])}],months,'Energy (MWh)');chart($('#page10 .chart'),[{name:'Energy / losses',values:pv.loss}],['Start','Temp','Soil','Mismatch','DC wire','Nameplate','Inverter','Clip','AC wire','Transformer','Availability','POI'],'Energy (MWh)');chart($('#page12 .chart'),[{name:'PV only',values:[s.pvRevenue,0,0]},{name:'PV + battery',values:[s.directRevenue,s.disRevenue-s.gridCost,s.capacityRevenue]}],['PV sales','Battery net sales','Capacity'],'Revenue (CAD)');$('#page11 input').value=s.rows[0].day;renderWeek();let warnings=[];if(p.array.modules_per_string<strings.min||p.array.modules_per_string>strings.max)warnings.push('String length outside allowed voltage window.');if(pv.dcRating/pv.acRating>1.6)warnings.push('DC/AC ratio exceeds 1.6.');if(s.short)warnings.push(`${s.short} capacity delivery hours below target.`);if(Math.abs(s.balance)>1e-5)warnings.push('Battery energy balance failed.');if(s.rows.some(x=>x.export_kw>x.export_limit_kw+1e-6||Math.abs(x.pv_poi_kw-x.pv_to_grid_kw-x.pv_to_batt_kw-x.curtailed_kw)>1e-6||(x.pv_to_batt_kw+x.grid_to_batt_kw>1e-6&&x.batt_to_grid_kw>1e-6)))warnings.push('Hourly dispatch constraint violation.');setupComparison(r);$('#messages').textContent=warnings.join('\n')||'No validation warnings.';$('.notice').textContent='Simulation complete.';$('#export').disabled=false;$('#p8').checked=true}
+function simulate(){invalidate();try{let started=performance.now(),p=readInputs();validate(p);let fixed=calculateDCPower(p,'fixed'),tracking=calculateDCPower(p,'single-axis'),pv=p.array.mounting==='single-axis'?tracking:fixed,spacing=calculateRowSpacing(p,pv.N),strings=calculateStringSizing(p),capacity=p.battery.enabled==='yes'?p.battery.energy_kwh:0,rule=calculateBatteryDispatch(pv.rows,p,capacity,1,'rule',true),opt=p.battery.enabled==='yes'&&p.battery.dispatch==='optimized'?calculateOptimizedDispatch(pv.rows,p,capacity,1,true):null,s=opt||rule,f=calculateFinancials(p,pv,s,p.battery.dispatch);result={p,pv,s,f,spacing,strings,fixed,tracking,rule,opt};render(result);$('.notice').textContent+=` Runtime: ${((performance.now()-started)/1000).toFixed(2)} s.`}catch(e){error(e)}}
+function download(name,text,type){let u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('#projectFile').addEventListener('change',async e=>{invalidate();try{let file=e.target.files[0];if(!file)return;extra={};for(const x of fields)x.value='';weather=null;market=null;files={project:'',weather:'',market:''};$('#weather').value=$('#market').value='';status();updateDisabled();let p=JSON.parse(await file.text());if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Invalid project JSON');extra=p;weather=null;market=null;files.weather=files.market='';$('#weather').value=$('#market').value='';for(let x of fields){let v=get(p,x.name);x.value=v==null?'':Array.isArray(v)?v.join(','):String(v)}files.project=file.name;updateDisabled();status();$('.notice').textContent='Project loaded. Load matching weather and market files.'}catch(err){error(err)}});
+for(let kind of ['weather','market'])document.getElementById(kind).addEventListener('change',async e=>{invalidate();try{let file=e.target.files[0];if(!file)return;let rows=parseCSV(await file.text(),kind);if(kind==='weather')weather=rows;else market=rows;files[kind]=file.name;status();$('.notice').textContent=kind+' file loaded.'}catch(err){if(kind==='weather')weather=null;else market=null;files[kind]='';status();error(err)}});
+function updateDisabled(){const off=document.getElementById('battery.enabled').value==='no';for(const e of fields)if(e.name.startsWith('battery.')&&e.name!=='battery.enabled')e.disabled=off;} fields.forEach(e=>e.addEventListener('input',()=>{updateDisabled();invalidate();$('.notice').textContent='Inputs changed. Run simulation to update results.';}));$('#simulate').onclick=simulate;$('#save').onclick=()=>download('G02_project.json',JSON.stringify(readInputs(),null,2),'application/json');$('#export').onclick=()=>{if(!result)return;let keys='timestamp,sun_altitude_deg,sun_azimuth_deg,aoi_deg,poa_wm2,t_cell_c,p_dc_kw,p_ac_kw,p_clip_kw,pv_poi_kw,price_cad_per_mwh,export_limit_kw,pv_to_grid_kw,pv_to_batt_kw,clip_to_batt_kw,grid_to_batt_kw,batt_to_grid_kw,curtailed_kw,export_kw,soc_kwh'.split(',');download('G02_hourly.csv',keys.join(',')+'\n'+result.s.rows.map(r=>keys.map(k=>typeof r[k]==='number'?r[k].toFixed(6):r[k]).join(',')).join('\n'),'text/csv')};$('#page11 input').onchange=renderWeek;$('#export').disabled=true;
+fill('#page16',[
+['O05,O08,O35','Location, time','M3 A.1–A.3','Hourly solar geometry','Approximate equation of time; midpoint'],['O05,O08,O30','DNI,DHI,GHI, tilt','M3 3.9–3.13','Isotropic transposition','No dynamic shading'],['O05,O35','NOCT, POA, ambient','Quiz 3 formula sheet','Simple temperature model','No wind correction'],['O05–O09,O31','Rating, temperature, losses','M1 1.1,1.3; M2 2.1','Cascaded efficiencies','Constant loss factors'],['O01–O05,O10,O31','DC, AC rating, efficiency','M1 §5; M3 E.6','Hourly clipping','Constant inverter efficiency'],['O12–O14','Tilt, dimensions, window','M3 A.6','Winter solstice geometry','Flat land, fixed row design'],['O11,O36','Voltage, coefficients, extremes','M3 3.27,F.8','Conservative voltage window','Linear coefficients'],['O15,O16,O35','POI, limit, price','M1 §11; SAM grid','Energy balance','No feeder power flow'],['O17–O20','SOC, rating, RTE','M1 §10; SAM capacity','Energy conservation','Symmetric efficiency'],['O16–O23','Price, SOC, grid settings','M1 §10; SAM dispatch','Surplus and price ranking','Daily heuristic'],['O21,O23','Window, power, energy','M1 §10; SAM merchant','Duration qualification','Simplified accreditation'],['O24–O29,O34','Costs, revenue, lifetime','M2 2.13,2.17–2.21; SAM','Discounted cash flows','Later years rule dispatch'] ],1);
+
+const money=v=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:2}).format(v);
+function setupComparison(r){let on=r.p.battery.enabled==='yes';$('#compareDispatch').disabled=!on;$('#optWeek').disabled=true;$('#page15 table').hidden=true;$('#optStatus').textContent=on?'Battery enabled. Compare both methods with identical inputs and 24-hour price foresight.':'Unavailable: battery is disabled. Load a battery-enabled case or enable the battery.';$('#optGain').textContent='';}
+function renderOptWeek(){if(!result?.comparison)return;let {rule,opt}=result.comparison,date=$('#optWeek').value,start=rule.rows.findIndex(r=>r.day>=date);if(start<0)start=0;let a=rule.rows.slice(start,start+168),b=opt.rows.slice(start,start+168),labels=a.map(r=>r.timestamp.slice(5)),c=$$('#page15 .chart');chart(c[0],[{name:'Rule-based net battery power',values:a.map(r=>r.batt_to_grid_kw-r.pv_to_batt_kw-r.grid_to_batt_kw)},{name:'Optimized net battery power',values:b.map(r=>r.batt_to_grid_kw-r.pv_to_batt_kw-r.grid_to_batt_kw)}],labels,'Battery power (kW; positive = discharge)');chart(c[1],[{name:'Rule-based SOC',values:a.map(r=>r.soc_kwh)},{name:'Optimized SOC',values:b.map(r=>r.soc_kwh)}],labels,'Stored energy (kWh)');}
+$('#compareDispatch').onclick=()=>{if(!result||result.p.battery.enabled!=='yes')return;try{let {p,pv,rule}=result,opt=result.opt||calculateOptimizedDispatch(pv.rows,p,p.battery.energy_kwh,1,true),rf=calculateFinancials(p,pv,rule,'rule'),of=calculateFinancials(p,pv,opt,'optimized');result.comparison={rule,opt};let metrics=(x,f)=>[money(x.revenue),money(x.gridCost),money(x.capacityRevenue),fmt(x.dis,2),fmt(x.curt,2),fmt(x.cycles,1),money(f.inc),fmt(x.short),fmt(x.final,2)];let a=metrics(rule,rf),b=metrics(opt,of);fill('#page15',a.map((v,i)=>[v,b[i]]),1);$('#page15 table').hidden=false;let delta=opt.revenue-rule.revenue;$('#optGain').textContent='Annual revenue change: '+money(delta)+(rule.revenue>0?' ('+fmt(100*delta/rule.revenue,2)+'%)':'')+(delta<0?' — approximate optimizer underperformed the rule.':'');$('#optWeek').disabled=false;$('#optWeek').value=rule.rows[0].day;renderOptWeek();}catch(e){$('#optGain').textContent='Comparison failed: '+e.message;}};
+$('#optWeek').onchange=renderOptWeek;
+
+invalidate();updateDisabled();status();
+$('#page16 p').textContent='Rule: calculate available PV and export limit; prioritize capacity delivery and reserve; charge surplus; optionally charge grid in low-price hours; discharge into available export headroom in eligible high-price hours; enforce SOC and power limits. Optimized mode uses a discretized daily look-ahead, not SAM’s exact optimizer.';
+</script></body>
+</html>

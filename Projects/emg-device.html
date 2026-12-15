@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EMG-Based Assistive Communication Device | Marta Sirbu</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <a class="brand" href="../index.html">Marta Sirbu <span>✧</span></a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About</a>
+            <a href="../projects.html">Projects</a>
+            <a href="../experience.html">Experience</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Edit this project's content below -->
+    <main>
+        <section class="section" id="case-study">
+            <a class="back" href="../projects.html">← Back to selected works</a>
+            <br>
+            <small>Biomedical Engineering</small>
+            <h1>EMG-Based Assistive Communication Device</h1>
+            <p>Transforming muscle activity into a means of communication.</p>
+            <img class="case-art" src="../assets/emg-device.svg" alt="Concept illustration">
+
+            <h2>Project overview</h2>
+            <p>An assistive communication device designed to translate intentional muscle activity into commands for individuals with paralysis.</p>
+            <p class="skills">Arduino · Analog circuits · Signal processing</p>
+
+            <h2>Signal conditioning</h2>
+            <p>Surface electrodes detect muscle activity. A high-pass filter removes baseline drift, a low-pass filter reduces high-frequency noise, and a 60 Hz notch filter removes powerline interference.</p>
+            <h2>Processing</h2>
+            <p>The filtered signal is amplified and sent to an Arduino interface. Threshold detection identifies intentional muscle activity, and machine learning maps inputs to commands.</p>
+            <h2>Reflection</h2>
+            <p>This project connected EECS 3641 signal amplification and filtering concepts with accessible technology and meaningful human impact.</p>
+            <h2>Circuit schematic</h2>
+            <a href="https://martasirbuportfolio5.wordpress.com/wp-content/uploads/2024/12/screenshot-2024-12-29-203816.png?w=803">
+                <img class="media" src="https://martasirbuportfolio5.wordpress.com/wp-content/uploads/2024/12/screenshot-2024-12-29-203816.png?w=803" alt="Original EMG circuit schematic">
+            </a>
+            <h2>Demonstration</h2>
+            <iframe class="video" src="https://www.youtube.com/embed/DGfGwCBK1WI" title="Project demonstration" allowfullscreen></iframe>
+            <p><a href="https://www.youtube.com/watch?v=DGfGwCBK1WI">Watch on YouTube</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <small>03 / CONNECTIONS</small>
+            <h2>Let’s build something.</h2>
+            <p>Open to engineering opportunities and creative collaborations.</p>
+        </div>
+        <a class="button outline" href="../contact.html">Get in touch ↗</a>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>

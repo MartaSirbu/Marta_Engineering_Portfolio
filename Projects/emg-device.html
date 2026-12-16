@@ -6,6 +6,24 @@
     <title>EMG-Based Assistive Communication Device | Marta Sirbu</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/animations.css">
+<style>
+#case-study .emg-kicker{letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;opacity:.75}
+#case-study .emg-lead{font-size:1.15rem;max-width:76ch;line-height:1.7}
+#case-study .emg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0 32px}
+#case-study .emg-card{border:1px solid #8885;border-radius:12px;padding:20px;min-width:0}
+#case-study .emg-card h3{margin:0 0 10px;font-size:1.05rem}
+#case-study .emg-card p{margin:0;line-height:1.65}
+#case-study .emg-flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:24px 0}
+#case-study .emg-flow span{border:1px solid #8885;padding:12px;border-radius:8px;flex:1 1 105px;text-align:center;font-size:.88rem}
+#case-study .emg-block{margin:48px 0}
+#case-study .emg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#case-study .emg-tabs button{font:inherit;color:inherit;background:transparent;border:1px solid #8887;border-radius:8px;padding:10px 14px;cursor:pointer}
+#case-study .emg-tabs button[aria-pressed=true]{background:#8883;border-color:currentColor}
+#case-study .emg-chart{width:100%;height:auto;display:block;color:inherit}
+#case-study .emg-note{font-size:.8rem;opacity:.75}
+#case-study .emg-media{max-width:100%;height:auto}
+#case-study .emg-video{width:100%;aspect-ratio:16/9;border:0}
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -25,28 +43,44 @@
         <section class="section" id="case-study">
             <a class="back" href="../projects.html">← Back to selected works</a>
             <br>
-            <small>Biomedical Engineering</small>
+            <p class="emg-kicker">Biomedical engineering / Analog electronics / Embedded systems</p>
             <h1>EMG-Based Assistive Communication Device</h1>
-            <p>Transforming muscle activity into a means of communication.</p>
-            <img class="case-art" src="../assets/emg-device.svg" alt="Concept illustration">
-
-            <h2>Project overview</h2>
-            <p>An assistive communication device designed to translate intentional muscle activity into commands for individuals with paralysis.</p>
-            <p class="skills">Arduino · Analog circuits · Signal processing</p>
-
-            <h2>Signal conditioning</h2>
-            <p>Surface electrodes detect muscle activity. A high-pass filter removes baseline drift, a low-pass filter reduces high-frequency noise, and a 60 Hz notch filter removes powerline interference.</p>
-            <h2>Processing</h2>
-            <p>The filtered signal is amplified and sent to an Arduino interface. Threshold detection identifies intentional muscle activity, and machine learning maps inputs to commands.</p>
-            <h2>Reflection</h2>
-            <p>This project connected EECS 3641 signal amplification and filtering concepts with accessible technology and meaningful human impact.</p>
-            <h2>Circuit schematic</h2>
-            <a href="https://martasirbuportfolio5.wordpress.com/wp-content/uploads/2024/12/screenshot-2024-12-29-203816.png?w=803">
-                <img class="media" src="https://martasirbuportfolio5.wordpress.com/wp-content/uploads/2024/12/screenshot-2024-12-29-203816.png?w=803" alt="Original EMG circuit schematic">
-            </a>
-            <h2>Demonstration</h2>
-            <iframe class="video" src="https://www.youtube.com/embed/DGfGwCBK1WI" title="Project demonstration" allowfullscreen></iframe>
-            <p><a href="https://www.youtube.com/watch?v=DGfGwCBK1WI">Watch on YouTube</a></p>
+            <p class="emg-lead">Turning intentional muscle activity into communication through custom analog circuitry, biomedical signal processing and an Arduino-based interface.</p>
+            <p class="skills">Circuit design · Active signal conditioning · Arduino · Machine learning · Hardware–software integration</p>
+            <img class="case-art" src="../assets/emg-device.svg" alt="EMG assistive device concept illustration">
+            <div class="emg-grid">
+              <div class="emg-card"><h3>Application</h3><p>Accessible communication for individuals with paralysis who retain voluntary muscle activity.</p></div>
+              <div class="emg-card"><h3>Hardware</h3><p>Surface electrodes, custom filtering and amplification circuitry, and an Arduino interface.</p></div>
+              <div class="emg-card"><h3>Signal processing</h3><p>Three filter stages, voltage threshold detection and command mapping.</p></div>
+            </div>
+            <section class="emg-block">
+              <p class="emg-kicker">01 / Engineering challenge</p><h2>Extracting meaningful signals from muscle activity</h2>
+              <p>Surface electromyography (EMG) captures small electrical signals produced by muscle contractions. These signals are susceptible to baseline drift, high-frequency noise and powerline interference, making reliable detection challenging.</p>
+              <p>I designed a signal conditioning circuit to prepare these signals for digital processing, with the goal of converting intentional muscle contractions into communication commands.</p>
+            </section>
+            <section class="emg-block">
+              <p class="emg-kicker">02 / System architecture</p><h2>From muscle contraction to command</h2>
+              <div class="emg-flow" aria-label="Signal processing sequence"><span>Surface electrodes</span> → <span>Analog filtering</span> → <span>Amplification</span> → <span>Arduino threshold detection</span> → <span>Command mapping</span></div>
+              <p>The analog front end prepares the EMG signal before the Arduino identifies activity using a predefined voltage threshold. Machine learning is used to map detected inputs to communication commands.</p>
+            </section>
+            <section class="emg-block">
+              <p class="emg-kicker">03 / Analog circuit design</p><h2>Three filters, three engineering objectives</h2>
+              <div class="emg-grid">
+                <div class="emg-card"><h3>High-pass filter</h3><p>Attenuates low-frequency noise and baseline drift.</p></div>
+                <div class="emg-card"><h3>Low-pass filter</h3><p>Attenuates unwanted high-frequency components.</p></div>
+                <div class="emg-card"><h3>60 Hz notch filter</h3><p>Targets interference from the electrical power supply frequency.</p></div>
+              </div>
+              <h3>Explore the filter responses</h3>
+              <div class="emg-tabs" role="group" aria-label="Select filter response">
+                <button type="button" data-filter="high" aria-pressed="true">High-pass</button><button type="button" data-filter="low" aria-pressed="false">Low-pass</button><button type="button" data-filter="notch" aria-pressed="false">60 Hz notch</button>
+              </div>
+              <div class="emg-card"><svg class="emg-chart" viewBox="0 0 540 205" role="img" aria-labelledby="emg-chart-title"><title id="emg-chart-title">Illustrative high-pass frequency response</title><path d="M55 20 V160 H515" fill="none" stroke="currentColor" opacity=".5"/><path d="M55 40 H515 M55 100 H515" stroke="currentColor" opacity=".15" stroke-dasharray="4 5"/><text x="12" y="42" font-size="12" fill="currentColor">1</text><text x="12" y="160" font-size="12" fill="currentColor">0</text><text x="55" y="180" font-size="12" fill="currentColor">Low</text><text x="515" y="180" text-anchor="end" font-size="12" fill="currentColor">High</text><text x="285" y="200" text-anchor="middle" font-size="12" fill="currentColor">Frequency</text><text x="55" y="14" font-size="12" fill="currentColor">Relative gain</text><path id="emg-response" d="M55 158 C125 158 145 145 190 100 S260 40 515 40" fill="none" stroke="#219b91" stroke-width="3"/><g id="emg-notch-label" visibility="hidden"><path d="M285 40 V160" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/><text x="285" y="178" text-anchor="middle" font-size="12" fill="currentColor">60 Hz</text></g></svg><p id="emg-filter-text" aria-live="polite">Low-frequency components are attenuated while higher-frequency components pass.</p><p class="emg-note">Conceptual frequency responses for illustration only; not measured circuit data or actual cutoff frequencies.</p></div>
+              <h3>Original circuit schematic</h3>
+              <a href="https://martasirbuportfolio5.wordpress.com/wp-content/uploads/2024/12/screenshot-2024-12-29-203816.png?w=803"><img class="media emg-media" loading="lazy" src="https://martasirbuportfolio5.wordpress.com/wp-content/uploads/2024/12/screenshot-2024-12-29-203816.png?w=803" alt="Original EMG signal conditioning circuit schematic"></a><p class="emg-note">Select the schematic to view it at full available size.</p>
+            </section>
+            <section class="emg-block"><p class="emg-kicker">04 / Embedded processing</p><h2>Connecting analog electronics to digital decisions</h2><div class="emg-grid"><div class="emg-card"><h3>Amplification</h3><p>Increase the conditioned signal to a usable level for the Arduino interface.</p></div><div class="emg-card"><h3>Threshold detection</h3><p>Recognize muscle activity when the signal exceeds a predefined voltage threshold.</p></div><div class="emg-card"><h3>Command mapping</h3><p>Use machine learning to associate detected inputs with specific communication commands.</p></div></div></section>
+            <section class="emg-block"><p class="emg-kicker">05 / Project demonstration</p><h2>See the device in action</h2><iframe class="video emg-video" loading="lazy" src="https://www.youtube.com/embed/DGfGwCBK1WI" title="EMG assistive communication device demonstration" allowfullscreen></iframe><p><a href="https://www.youtube.com/watch?v=DGfGwCBK1WI">Watch the demonstration on YouTube</a></p></section>
+            <section class="emg-block"><p class="emg-kicker">06 / My engineering contributions</p><h2>What I brought to the project</h2><ul><li>Designed a custom analog circuit for filtering and conditioning EMG signals.</li><li>Applied signal amplification and filtering principles from EECS 3641 to a practical biomedical application.</li><li>Integrated analog signal processing with Arduino-based detection and machine-learning command mapping.</li></ul><p>This project strengthened my ability to work across analog electronics, embedded processing and software integration while designing around a meaningful accessibility challenge.</p></section>
         </section>
     </main>
 
@@ -59,5 +93,8 @@
         <a class="button outline" href="../contact.html">Get in touch ↗</a>
     </footer>
     <script src="../js/main.js"></script>
+<script>
+(()=>{const responses={high:['M55 158 C125 158 145 145 190 100 S260 40 515 40','Low-frequency components are attenuated while higher-frequency components pass.','High-pass'],low:['M55 40 C180 40 240 40 285 100 S350 158 515 158','Higher-frequency components are attenuated while lower-frequency components pass.','Low-pass'],notch:['M55 40 C230 40 255 40 272 110 Q285 205 298 110 C315 40 340 40 515 40','A narrow band around 60 Hz is attenuated while frequencies outside the notch pass.','60 Hz notch']};const buttons=document.querySelectorAll('#case-study [data-filter]');buttons.forEach(button=>button.addEventListener('click',()=>{const k=button.dataset.filter;const r=responses[k];buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.getElementById('emg-response').setAttribute('d',r[0]);document.getElementById('emg-filter-text').textContent=r[1];document.getElementById('emg-chart-title').textContent='Illustrative '+r[2]+' frequency response';document.getElementById('emg-notch-label').setAttribute('visibility',k==='notch'?'visible':'hidden');}));})();
+</script>
 </body>
 </html>

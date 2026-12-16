@@ -97,7 +97,7 @@ if (grid && filters) {
                     </p>
 
                     <span class="read">
-                        View case study ↗
+                        Open Project ↗
                     </span>
 
                 </div>

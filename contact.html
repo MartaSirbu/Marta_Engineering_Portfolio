@@ -1,43 +1,77 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Contact | Marta Sirbu</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-  </head>
-  <body>
-    <header>
-      <a class="brand" href="index.html">Marta Sirbu <span>✧</span></a>
-      <nav>
-        <a href="index.html">Home</a><a href="about.html">About</a
-        ><a href="projects.html">Projects</a
-        ><a href="experience.html">Experience</a
-        ><a href="contact.html">Contact</a>
-      </nav>
-    </header>
-    <main>
-      <section class="section prose">
-        <small>CONNECTIONS</small>
-        <h1>Let’s connect.</h1>
-        <p>Open to engineering opportunities and creative collaborations.</p>
-        <p>
-          Professional email, LinkedIn, GitHub and résumé links will be added
-          here.
-        </p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Marta Sirbu for electrical engineering opportunities and collaborations.">
+  <title>Contact | Marta Sirbu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .contact-page { max-width: 1200px; padding-top: 65px; padding-bottom: 70px; }
+    .contact-heading { max-width: 680px; margin-bottom: 36px; }
+    .contact-heading p { font-size: 16px; max-width: 580px; }
+    .contact-layout { display:grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap:36px; align-items:start; }
+    .contact-links { border-top:1px solid var(--line, #d4d8cd); }
+    .contact-link { display:grid; grid-template-columns: 1fr auto; align-items:center; gap:16px; padding:19px 0; border-bottom:1px solid var(--line, #d4d8cd); text-decoration:none; color:var(--ink, #192e24); }
+    .contact-link:hover .contact-value { text-decoration:underline; text-underline-offset:4px; }
+    .contact-label { display:block; color:var(--gold, #76613b); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; }
+    .contact-value { display:block; font-size:16px; overflow-wrap:anywhere; }
+    .contact-arrow { color:var(--green, #36583e); font-size:23px; }
+    .contact-aside { padding:30px; border:1px solid var(--line, #d4d8cd); background:#faf9f4; }
+    .contact-aside h2 { font-size:30px; margin:8px 0 14px; }
+    .contact-aside p { margin:0 0 22px; }
+    .contact-aside .button { display:inline-block; }
+    .contact-location { margin-top:28px; padding-top:20px; border-top:1px solid var(--line, #d4d8cd); }
+    .contact-location p { margin:4px 0 0; }
+    @media (max-width:720px) { .contact-layout { grid-template-columns:1fr; gap:28px; } .contact-page { padding-top:40px; padding-bottom:45px; } .contact-aside { padding:24px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">Marta Sirbu <span>✧</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="contact.html" class="active" aria-current="page">Contact</a>
+    </nav>
+  </header>
+  <main class="section contact-page">
+    <section class="contact-heading">
+      <small>Contact</small>
+      <h1>Let's connect.</h1>
+      <p>I'm interested in electrical engineering opportunities that bring together reliability, innovation and real-world impact. Whether you'd like to discuss a career opportunity or collaborate on a project, I'd love to hear from you.</p>
+    </section>
+    <div class="contact-layout">
+      <section class="contact-links" aria-label="Contact details">
+        <a class="contact-link" href="mailto:martasirbu15@gmail.com">
+          <span><span class="contact-label">Email</span><span class="contact-value">martasirbu15@gmail.com</span></span><span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-link" href="tel:+16479047335">
+          <span><span class="contact-label">Phone</span><span class="contact-value">+1 (647) 904-7335</span></span><span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/marta-antonia-sirbu-24876727a/" target="_blank" rel="noopener noreferrer">
+          <span><span class="contact-label">LinkedIn</span><span class="contact-value">Marta-Antonia Sirbu</span></span><span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-link" href="https://github.com/MartaSirbu" target="_blank" rel="noopener noreferrer">
+          <span><span class="contact-label">GitHub</span><span class="contact-value">@MartaSirbu</span></span><span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
       </section>
-    </main>
-    <footer>
-      <div>
-        <small>03 / CONNECTIONS</small>
-        <h2>Let’s build something.</h2>
-        <p>Open to engineering opportunities and creative collaborations.</p>
-      </div>
-      <a class="button outline" href="contact.html">Get in touch ↗</a>
-    </footer>
-    <script src="js/content.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/projects.js"></script>
-  </body>
+      <aside class="contact-aside">
+        <small>For recruiters</small>
+        <h2>My résumé</h2>
+        <p>Explore my electrical engineering experience, technical skills and education.</p>
+        <a class="button" href="assets/Marta-Sirbu-Resume.pdf" download="Marta-Sirbu-Resume.pdf">Download résumé (PDF) ↓</a>
+        <div class="contact-location"><small>Based in</small><p>Toronto, Ontario, Canada</p></div>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <div><h2>Let's build something.</h2><p>Reliability is the foundation. Creativity is the signature.</p></div>
+    <a class="button outline" href="mailto:martasirbu15@gmail.com">Email me ↗</a>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
 </html>

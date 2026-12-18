@@ -1,52 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hogwarts Escape Room | Marta Sirbu</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/animations.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape from Hogwarts | Marta Sirbu</title>
+<meta name="description" content="An interactive FPGA escape room combining Verilog, digital logic, sensor integration and VGA graphics, built on the DE10-Lite.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/animations.css">
+<style>
+/* Project-specific styles; the shared portfolio navigation and footer are unchanged. */
+.hogwarts-case{--ink:#193a33;--muted:#4e635a;--accent:#316b52;--line:#d6e0d5;--paper:#f7f8f3;--gold:#a1712f;max-width:1120px;margin:auto;padding:clamp(24px,5vw,64px) 22px;color:var(--ink);font-family:inherit;line-height:1.65}
+.hogwarts-case *{box-sizing:border-box}
+.hogwarts-case h1,.hogwarts-case h2,.hogwarts-case h3,.hogwarts-case p,.hogwarts-case figure{margin:0}
+.hogwarts-case h1{font-size:clamp(36px,5.8vw,66px);line-height:1.04;letter-spacing:-.045em}
+.hogwarts-case h2{font-size:clamp(25px,3vw,36px);line-height:1.18;letter-spacing:-.035em}
+.hogwarts-case h3{font-size:19px;line-height:1.3;letter-spacing:-.015em}
+.hogwarts-case p{font-size:15px}
+.hogwarts-case .back{display:inline-block;margin-bottom:28px;color:inherit;font-size:14px}
+.hogwarts-case .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.hogwarts-case .hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(22px,4vw,44px);background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,44px)}
+.hogwarts-case .hero h1{margin:12px 0 16px}
+.hogwarts-case .hero p{font-size:16px;color:var(--muted)}
+.hogwarts-case .hero figure{min-width:0}
+.hogwarts-case .hero img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px;background:white}
+.hogwarts-case .hero figcaption{font-size:12px;color:var(--muted);margin-top:10px}
+.hogwarts-case .skills{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;color:var(--ink);font-size:12px}
+.hogwarts-case .skills span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px}
+.hogwarts-case .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:15px;margin-top:18px;overflow:hidden;background:white}
+.hogwarts-case .metric{padding:20px 23px;min-width:0}
+.hogwarts-case .metric+.metric{border-left:1px solid var(--line)}
+.hogwarts-case .metric strong{display:block;font-size:clamp(24px,3vw,37px);letter-spacing:-.045em;line-height:1.15}
+.hogwarts-case .metric span{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.hogwarts-case .case-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:23px;padding-bottom:15px;border-bottom:1px solid var(--line);font-size:14px}
+.hogwarts-case .case-links a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.hogwarts-case a:focus-visible,.hogwarts-case summary:focus-visible{outline:3px solid #bb873b;outline-offset:3px}
+.hogwarts-case .case-section{margin-top:clamp(42px,6vw,72px);scroll-margin-top:105px}
+.hogwarts-case .intro{max-width:790px;color:var(--muted);margin-top:12px}
+.hogwarts-case .stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.hogwarts-case .stage{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:white;border-radius:16px;overflow:hidden}
+.hogwarts-case .stage-body{padding:23px}
+.hogwarts-case .stage .eyebrow{margin-bottom:8px}
+.hogwarts-case .stage h3{margin-bottom:9px}
+.hogwarts-case .stage p{color:var(--muted)}
+.hogwarts-case .stage .logic{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
+.hogwarts-case .stage .logic strong{color:var(--ink)}
+.hogwarts-case .challenge-visual{min-height:125px;display:flex;align-items:center;justify-content:center;gap:12px;padding:20px;background:#213a32;color:white}
+.hogwarts-case .vis-gold{background:#293a31}
+.hogwarts-case .vis-lock{background:#233c42}
+.hogwarts-case .vis-potion{background:#383340}
+.hogwarts-case .light{width:clamp(22px,5vw,42px);aspect-ratio:1;border:2px solid #ffffff60;border-radius:50%;box-shadow:inset 0 0 7px #ffffff50,0 0 14px #ffffff17}
+.hogwarts-case .display{font:700 clamp(17px,3vw,28px)/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#f5d390;display:inline-grid;place-items:center;border:1px solid #ffffff44;background:#152721;border-radius:5px;width:clamp(30px,6vw,48px);height:53px}
+.hogwarts-case .display.correct{color:#96e0b5;border-color:#96e0b5}
+.hogwarts-case .display.pending{color:#f5d390;opacity:.75}
+.hogwarts-case .display.blank{color:#aeb9b2;opacity:.55}
+.hogwarts-case .bit{background:#15282c;color:#9fe4ef}
+.hogwarts-case .switch-fig{display:grid;justify-items:center;gap:6px;font:700 12px ui-monospace,monospace;color:#f5f1e8}
+.hogwarts-case .switch-fig .track{width:25px;height:49px;background:#201d27;border:1px solid #ffffff65;border-radius:5px;padding:4px;display:flex;align-items:end}
+.hogwarts-case .switch-fig .knob{background:#b8b4be;border-radius:3px;width:100%;height:19px}
+.hogwarts-case .switch-fig.on .track{align-items:start;border-color:#a7dbbe}
+.hogwarts-case .switch-fig.on .knob{background:#a7dbbe}
+.hogwarts-case .diagram{margin-top:22px;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.hogwarts-case .arch{display:grid;grid-template-columns:1fr auto 1.25fr auto 1fr;align-items:center;gap:12px}
+.hogwarts-case .arch article{height:100%;background:white;border:1px solid var(--line);padding:17px;border-radius:10px;min-width:0}
+.hogwarts-case .arch article.center{background:var(--ink);color:white;border-color:var(--ink)}
+.hogwarts-case .arch h3{font-size:16px;margin-bottom:9px}
+.hogwarts-case .arch ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.7;color:var(--muted)}
+.hogwarts-case .arch .center ul{color:#e0ece4}
+.hogwarts-case .arrow{color:var(--accent);font-size:22px;text-align:center}
+.hogwarts-case .diagram figcaption{font-size:12px;color:var(--muted);margin-top:17px}
+.hogwarts-case .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:21px}
+.hogwarts-case .state{border:1px solid #bacbbb;background:white;border-radius:8px;padding:10px 13px;min-width:76px;text-align:center;font:700 14px ui-monospace,monospace;color:var(--ink)}
+.hogwarts-case .state small{display:block;font:400 11px/1.5 inherit;color:var(--muted);margin-top:5px}
+.hogwarts-case .state.win{background:#e5f2e6;border-color:#91b49b}
+.hogwarts-case .state.lose{background:#f8eaea;border-color:#d7abab;color:#853c3c}
+.hogwarts-case .flow-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.hogwarts-case .flow-notes p{font-size:13px;padding:13px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--muted)}
+.hogwarts-case .reliability{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
+.hogwarts-case .reliability article{padding:20px;border:1px solid var(--line);background:white;border-radius:12px}
+.hogwarts-case .reliability h3{font-size:16px;margin-bottom:8px}
+.hogwarts-case .reliability p{font-size:13px;color:var(--muted)}
+.hogwarts-case .logic-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6;text-align:left}
+.hogwarts-case .table-wrap{margin-top:22px;border:1px solid var(--line);border-radius:13px;overflow-x:auto;background:white}
+.hogwarts-case .logic-table th,.hogwarts-case .logic-table td{padding:14px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
+.hogwarts-case .logic-table thead th{background:#eaf0e6;color:var(--ink)}
+.hogwarts-case .logic-table tbody th{color:var(--ink);width:21%}
+.hogwarts-case .logic-table td{color:var(--muted);width:39.5%}
+.hogwarts-case .logic-table tr:last-child>*{border-bottom:0}
+.hogwarts-case .outcome{padding:clamp(23px,4vw,38px);background:var(--ink);color:white;border-radius:16px}
+.hogwarts-case .outcome p{margin-top:12px;max-width:820px;color:#e0ece4}
+@media(max-width:800px){.hogwarts-case .hero{grid-template-columns:1fr}.hogwarts-case .hero figure{max-width:650px}.hogwarts-case .arch{grid-template-columns:1fr}.hogwarts-case .arch .arrow{transform:rotate(90deg)}.hogwarts-case .reliability{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.hogwarts-case{padding-inline:14px}.hogwarts-case .hero{padding:20px}.hogwarts-case .stages,.hogwarts-case .metrics,.hogwarts-case .reliability,.hogwarts-case .flow-notes{grid-template-columns:1fr}.hogwarts-case .metric+.metric{border-left:0;border-top:1px solid var(--line)}.hogwarts-case .stage-body{padding:19px}.hogwarts-case .logic-table{min-width:590px}}
+
+/* Demo video and source repository */
+.hogwarts-case .demo-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-top:22px;align-items:stretch}
+.hogwarts-case .demo-media{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#213a32;color:white}
+.hogwarts-case .demo-placeholder{text-align:center;padding:20px}
+.hogwarts-case .demo-placeholder strong{display:block;font-size:17px;margin-top:12px}
+.hogwarts-case .demo-placeholder p{color:#dce9df;font-size:13px;margin-top:5px}
+.hogwarts-case .demo-play-symbol{display:inline-grid;place-items:center;width:54px;height:54px;border:1px solid #dce9df80;border-radius:50%;font-size:22px;padding-left:3px}
+.hogwarts-case .demo-media video{width:100%;height:100%;object-fit:contain;background:#152721;position:absolute;inset:0}
+.hogwarts-case .demo-media video[hidden],.hogwarts-case .demo-placeholder[hidden]{display:none}
+.hogwarts-case .repo-card{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;min-width:0}
+.hogwarts-case .repo-card p{color:var(--muted)}
+.hogwarts-case .repo-button{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border-radius:8px;background:var(--ink);color:white;text-decoration:none;font-size:14px;font-weight:700}
+.hogwarts-case .repo-button:hover{background:var(--accent)}
+@media(max-width:700px){.hogwarts-case .demo-layout{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <header>
-        <a class="brand" href="../index.html">Marta Sirbu <span>✧</span></a>
-        <nav>
-            <a href="../index.html">Home</a>
-            <a href="../about.html">About</a>
-            <a href="../projects.html">Projects</a>
-            <a href="../experience.html">Experience</a>
-            <a href="../contact.html">Contact</a>
-        </nav>
-    </header>
+<header>
+<a class="brand" href="../index.html">Marta Sirbu <span>✧</span></a>
+<nav>
+<a href="../index.html">Home</a><a href="../about.html">About</a><a href="../projects.html">Projects</a><a href="../experience.html">Experience</a><a href="../contact.html">Contact</a>
+</nav>
+</header>
+<main class="hogwarts-case" id="case-study">
+<a class="back" href="../projects.html">← Back to selected works</a>
+<section class="hero">
+<div>
+<div class="eyebrow">EECS 3201 · Digital Logic · York University</div>
+<h1>Escape from Hogwarts</h1>
+<p>An interactive hardware escape room that brings a Harry Potter-inspired story to life through digital logic. Built on the DE10-Lite FPGA, the game challenges players to solve three puzzles against a 15-minute countdown, using physical controls, sensors and real-time visual feedback.</p>
+<div class="skills"><span>Verilog</span><span>FPGA design</span><span>Finite state machines</span><span>Digital logic</span><span>Hardware integration</span><span>VGA</span></div>
+</div>
+<figure>
+<img src="../assets/hogwarts.svg" alt="Existing concept illustration for the Hogwarts escape room project">
+<figcaption>Project concept illustration</figcaption>
+</figure>
+</section>
+<div class="metrics">
+<div class="metric"><strong>4</strong><span>Interactive game stages</span></div>
+<div class="metric"><strong>15 min</strong><span>Timed escape challenge</span></div>
+<div class="metric"><strong>50 MHz</strong><span>DE10-Lite system clock</span></div>
+</div>
+<div class="case-links" aria-label="Sections in this case study">
+<a href="#demo">Project demo</a><a href="#experience">Game experience</a><a href="#architecture">System architecture</a><a href="#digital-logic">Digital logic</a><a href="#outcome">Project outcome</a>
+</div>
 
-    <!-- Edit this project's content below -->
-    <main>
-        <section class="section" id="case-study">
-            <a class="back" href="../projects.html">← Back to selected works</a>
-            <br>
-            <small>EECS 3201 · Digital Logic</small>
-            <h1>Hogwarts Escape Room</h1>
-            <p>Bringing a world of magic to life through interactive hardware.</p>
-            <img class="case-art" src="../assets/hogwarts.svg" alt="Concept illustration">
 
-            <h2>Project overview</h2>
-            <p>A three-stage Harry Potter-inspired FPGA game featuring a LUMOS word puzzle, password challenge and potions challenge.</p>
-            <p class="skills">Verilog · FPGA · State machines</p>
+<section class="case-section" id="demo">
+<h2>Project demonstration</h2>
+<div class="demo-layout">
+<div class="demo-media">
+<div class="demo-placeholder" id="hogwarts-demo-placeholder">
+<span class="demo-play-symbol" aria-hidden="true">▶</span>
+<strong>Demo video coming soon</strong>
+<p>A walkthrough of the FPGA escape room.</p>
+</div>
+<!-- Upload your MP4 to assets/hogwarts-demo.mp4 in the portfolio repository.
+     The player automatically replaces the placeholder once the video is available. -->
+<video id="hogwarts-demo-video" preload="metadata" controls playsinline hidden aria-label="Escape from Hogwarts project demonstration" src="../assets/hogwarts-demo.mp4"></video>
+</div>
+<article class="repo-card">
+<h3>Explore the source code</h3>
+<p>View the Verilog implementation and project files on GitHub.</p>
+<a class="repo-button" href="https://github.com/MartaSirbu/EECS3201-Hogwarts_Escape" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+</article>
+</div>
+</section>
 
-            <h2>Implementation</h2>
-            <p>Finite state machines, seven-segment displays, switches, buttons and a countdown timer.</p>
-        </section>
-    </main>
+<section class="case-section" id="experience">
+<h2>From magic to hardware</h2>
+<p class="intro">The idea was to turn the concepts of combinational and sequential logic into something people could experience. Each stage uses a different combination of inputs, processing and outputs, with a shared control system connecting the entire game.</p>
+<div class="stages">
+<article class="stage">
+<div class="challenge-visual" aria-hidden="true">
+<span class="light" style="background:#c44d4d"></span><span class="light" style="background:#e5c34c"></span><span class="light" style="background:#538bd3"></span><span class="light" style="background:#54a96f"></span>
+</div>
+<div class="stage-body">
+<div class="eyebrow">Stage 0 · SORT</div><h3>Sorting Hat Ceremony</h3>
+<p>Players tilt the FPGA board to choose one of four houses, each represented by a different external LED. The onboard accelerometer recognizes the orientation, and a switch locks in the selection before the countdown begins.</p>
+<p class="logic"><strong>Engineering behind it:</strong> accelerometer-based selection, LED decoding, and a register that holds the selected house.</p>
+</div>
+</article>
+<article class="stage">
+<div class="challenge-visual vis-gold" aria-hidden="true">
+<span class="display correct">L</span><span class="display correct">U</span><span class="display pending">S</span><span class="display blank">–</span><span class="display blank">–</span>
+</div>
+<div class="stage-body">
+<div class="eyebrow">Stage 1 · WORD</div><h3>LUMOS Wordle</h3>
+<p>Players uncover a hidden clue by turning a potentiometer, enter letters as binary switch combinations, and submit them with a pushbutton. Correctly positioned letters remain on the seven-segment displays, misplaced letters blink, and incorrect letters disappear after one second.</p>
+<p class="logic"><strong>Engineering behind it:</strong> ASCII decoding, letter comparisons, timed feedback, stored guesses and a VGA clue overlay with alpha fading driven by a digital input.</p>
+</div>
+</article>
+<article class="stage">
+<div class="challenge-visual vis-lock" aria-hidden="true">
+<span class="display bit">1</span><span class="display bit">0</span><span class="display bit">?</span><span class="display bit">?</span>
+</div>
+<div class="stage-body">
+<div class="eyebrow">Stage 2 · PASS</div><h3>Alohomora Bypass</h3>
+<p>A four-bit pseudorandom password must be cracked to unlock the next room. Players enter zeros and ones using the pushbuttons. Correct digits are displayed, but one incorrect digit resets the attempt.</p>
+<p class="logic"><strong>Engineering behind it:</strong> a linear feedback shift register (LFSR), XOR feedback, password storage, digit comparison and attempt-tracking logic.</p>
+</div>
+</article>
+<article class="stage">
+<div class="challenge-visual vis-potion" aria-hidden="true">
+<div class="switch-fig"><div class="track"><span class="knob"></span></div><span>SW[0]</span></div><div class="switch-fig"><div class="track"><span class="knob"></span></div><span>SW[1]</span></div><div class="switch-fig on"><div class="track"><span class="knob"></span></div><span>SW[2]</span></div>
+</div>
+<div class="stage-body">
+<div class="eyebrow">Stage 3 · POTION</div><h3>Snape’s Potion Riddle</h3>
+<p>Players inspect three potions for safety before selecting one to drink. One leads to escape, one ends the game, and another subtracts 20 seconds. A one-time wand gesture above a motion sensor can restore 15 seconds when enabled.</p>
+<p class="logic"><strong>Engineering behind it:</strong> switch selection, safety indicators, button detection, timer adjustment, one-time bonus tracking and win/loss outputs.</p>
+</div>
+</article>
+</div>
+</section>
 
-    <footer>
-        <div>
-            <small>03 / CONNECTIONS</small>
-            <h2>Let’s build something.</h2>
-            <p>Open to engineering opportunities and creative collaborations.</p>
-        </div>
-        <a class="button outline" href="../contact.html">Get in touch ↗</a>
-    </footer>
-    <script src="../js/main.js"></script>
+<section class="case-section" id="architecture">
+<h2>System architecture</h2>
+<p class="intro">The system is organized into independent Verilog modules for each challenge and VGA rendering. A top-level Hogwarts module integrates the inputs and outputs, manages stage transitions, and controls shared hardware resources.</p>
+<figure class="diagram">
+<div class="arch">
+<article><h3>Hardware inputs</h3><ul><li>Switches &amp; pushbuttons</li><li>Onboard accelerometer</li><li>Potentiometer (digital input)</li><li>External motion sensor</li></ul></article>
+<div class="arrow" aria-hidden="true">→</div>
+<article class="center"><h3>DE10-Lite FPGA</h3><ul><li>Top-level game controller</li><li>Four stage modules</li><li>Finite state machine</li><li>50 MHz clock divider &amp; timer</li><li>Input conditioning &amp; multiplexing</li><li>VGA rendering module</li></ul></article>
+<div class="arrow" aria-hidden="true">→</div>
+<article><h3>Hardware outputs</h3><ul><li>Seven-segment displays</li><li>Onboard &amp; external LEDs</li><li>RGB status indicator</li><li>VGA scene and clue display</li></ul></article>
+</div>
+<figcaption>Functional block diagram of the FPGA game and its physical interfaces.</figcaption>
+</figure>
+
+<figure class="diagram">
+<h3>Game progression (finite state machine)</h3>
+<div class="flow" aria-label="Sorting, Word, Password, Potion, then Win or Lose">
+<div class="state">SORT</div><span class="arrow" aria-hidden="true">→</span>
+<div class="state">WORD</div><span class="arrow" aria-hidden="true">→</span>
+<div class="state">PASS</div><span class="arrow" aria-hidden="true">→</span>
+<div class="state">POTION</div><span class="arrow" aria-hidden="true">→</span>
+<div class="state win">WIN</div><span class="arrow" aria-hidden="true">/</span><div class="state lose">LOSE</div>
+</div>
+<div class="flow-notes">
+<p><strong>Normal progression:</strong> each challenge sends a completion signal to the main controller.</p>
+<p><strong>Failure transition:</strong> running out of time during the timed challenges or drinking the losing potion sends the game to LOSE.</p>
+</div>
+<figcaption>The 900-second countdown begins upon completion of the sorting ceremony and stops in either terminal state. Reset returns the controller to SORT.</figcaption>
+</figure>
+<div class="reliability">
+<article><h3>Precise timing</h3><p>A clock divider converts the 50 MHz clock into one-second intervals for the countdown, which supports time penalties and a one-time bonus.</p></article>
+<article><h3>Reliable input handling</h3><p>Button debouncing and press detection prevent unwanted actions, including a held button triggering the following stage.</p></article>
+<article><h3>Shared output hardware</h3><p>Multiplexing lets the timer and different challenge modules share the seven-segment displays. LED and VGA outputs reflect the active game state.</p></article>
+</div>
+</section>
+
+<section class="case-section" id="digital-logic">
+<h2>Applying combinational and sequential logic</h2>
+<p class="intro">Combinational logic determines outputs from current inputs, while sequential logic maintains the information needed to track guesses, selections, game progress and timing. Both work together throughout the FPGA design.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Digital logic comparison across game stages">
+<table class="logic-table">
+<thead><tr><th scope="col">Module</th><th scope="col">Combinational logic</th><th scope="col">Sequential logic</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sorting Hat</th><td>Orientation and LED selection</td><td>Register holds selected house</td></tr>
+<tr><th scope="row">Word puzzle</th><td>ASCII decoding, comparisons, clue input evaluation and display selection</td><td>Guess and status registers, feedback counters and progression FSM</td></tr>
+<tr><th scope="row">Password</th><td>Digit comparison, XOR feedback and seven-segment decoding</td><td>LFSR, stored password and attempt FSM</td></tr>
+<tr><th scope="row">Potions</th><td>Switch comparison, multiplexing and safety indicators</td><td>Button detection, time adjustment, motion bonus and outcome tracking</td></tr>
+<tr><th scope="row">Main controller</th><td>Timer comparison, Boolean logic and output multiplexing</td><td>Stage FSM, countdown, LED flashing and button debouncing</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="case-section outcome" id="outcome">
+<h2>Engineering with imagination</h2>
+<p>Escape from Hogwarts demonstrates how independent digital logic modules, physical sensors, display interfaces and real-time control can come together in one integrated system. It was an opportunity to apply hardware design principles in a creative way, turning abstract concepts into an interactive experience while considering timing, input reliability and resource sharing.</p>
+</section>
+</main>
+<footer>
+<div><small>03 / CONNECTIONS</small><h2>Let’s build something.</h2><p>Open to engineering opportunities and creative collaborations.</p></div>
+<a class="button outline" href="../contact.html">Get in touch ↗</a>
+</footer>
+<script src="../js/main.js"></script>
+
+<script>
+(function(){
+  const video=document.getElementById('hogwarts-demo-video');
+  const placeholder=document.getElementById('hogwarts-demo-placeholder');
+  if(!video || !placeholder) return;
+  function showVideo(){video.hidden=false;placeholder.hidden=true;}
+  function showPlaceholder(){video.hidden=true;placeholder.hidden=false;}
+  video.addEventListener('loadedmetadata',showVideo);
+  video.addEventListener('error',showPlaceholder);
+  if(video.readyState>=1) showVideo();
+})();
+</script>
 </body>
 </html>
